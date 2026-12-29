@@ -179,7 +179,7 @@ export function ContactFooterSection() {
 
       {/* Simple single-row Footer */}
       <footer className="border-t border-[#141413]/12">
-        <div className="mx-auto flex max-w-[1360px] flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-[#5C5954] sm:flex-row sm:px-10">
+        <div className="mx-auto flex max-w-[1360px] flex-col items-center justify-between gap-4 px-6 pb-24 pt-8 text-sm text-[#5C5954] sm:flex-row sm:px-10 sm:pb-24">
           <div className="flex items-center gap-2 text-[#141413]">
             <AsteriskMark className="h-3.5 w-3.5" />
             <span className="font-display font-bold">{PROFILE.fullName}</span>
