@@ -82,7 +82,7 @@ export function EditorMonogram({
   );
 }
 
-export type ToolKey = "pr" | "ae" | "resolve" | "ps" | "bl";
+export type ToolKey = "pr" | "ae" | "resolve" | "ps" | "bl" | "au";
 
 export function ToolBadge({
   tool,
@@ -123,6 +123,18 @@ export function ToolBadge({
       >
         <span className="font-sans text-xl font-extrabold tracking-tight text-[#31A8FF] sm:text-2xl">
           Ps
+        </span>
+      </div>
+    );
+  }
+  if (tool === "au") {
+    return (
+      <div
+        className={`flex h-14 w-14 items-center justify-center rounded-2xl border border-[#00E4BB]/30 bg-[#001E26] shadow-[0_14px_30px_rgba(0,30,38,0.28)] sm:h-16 sm:w-16 ${className}`}
+        title="Adobe Audition"
+      >
+        <span className="font-sans text-xl font-extrabold tracking-tight text-[#00E4BB] sm:text-2xl">
+          Au
         </span>
       </div>
     );
