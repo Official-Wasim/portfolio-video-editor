@@ -34,14 +34,14 @@ html {
   background-size: 36px 36px;
 }
 
-/* Tactile crumpled matte-black paper texture that fades seamlessly to #0e0e0e at top & bottom tears */
+/* Pre-baked crumpled matte-black paper texture (zero runtime SVG feTurbulence scroll lag!) */
 .bg-crumpled-dark {
   background-color: #0e0e0e;
   background-image:
-    linear-gradient(to bottom, #0e0e0e 0%, rgba(14, 14, 14, 0) 20%, rgba(14, 14, 14, 0) 80%, #0e0e0e 100%),
-    radial-gradient(ellipse at 20% 42%, rgba(255, 255, 255, 0.055), transparent 46%),
-    radial-gradient(ellipse at 78% 58%, rgba(255, 255, 255, 0.045), transparent 48%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.14'/%3E%3C/svg%3E");
+    linear-gradient(to bottom, #0e0e0e 0%, rgba(14, 14, 14, 0) 16%, rgba(14, 14, 14, 0) 84%, #0e0e0e 100%),
+    url("/assets/crumpled-dark-tile.png");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 512px 512px;
 }
 
 body {
@@ -62,10 +62,9 @@ h4 {
   background-size: 16px 16px;
 }
 
-/* Very gentle film grain texture */
+/* Removed expensive runtime SVG feTurbulence fixed overlay to eliminate scroll stutter */
 .film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.3'/%3E%3C/svg%3E");
-  opacity: 0.025;
+  display: none;
 }
 
 /* Marquee animation */
@@ -132,15 +131,32 @@ h4 {
   }
 }
 
+/* GPU-composited progress loop bar for autoplay reels (zero JS setInterval!) */
+@keyframes reel-progress-scale {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .ken-burns-active {
     animation: reel-pan-a 12s ease-in-out infinite;
+    will-change: transform;
+  }
+  .reel-progress-bar {
+    animation: reel-progress-scale 3.4s linear infinite;
+    will-change: transform;
   }
   .reel-motion-a {
-    animation: reel-pan-a 7s ease-in-out infinite;
+    animation: reel-pan-a 8s ease-in-out infinite;
+    will-change: transform;
   }
   .reel-motion-b {
-    animation: reel-pan-b 8.5s ease-in-out infinite;
+    animation: reel-pan-b 9.5s ease-in-out infinite;
+    will-change: transform;
   }
   .reel-paused {
     animation-play-state: paused !important;
