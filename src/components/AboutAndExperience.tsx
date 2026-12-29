@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, Copy, Download, FileText, Mail } from "lucide-react";
 import { EXPERIENCE, PROFILE, STATS } from "@/data/portfolio";
@@ -46,15 +47,32 @@ export function AboutAndExperience() {
           className="flex flex-col justify-between lg:col-span-6"
         >
           <div>
-            <h2 className="font-display text-[clamp(3.2rem,6.6vw,5.4rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#141413]">
-              HELLO
-            </h2>
+            {/* Portrait + HELLO lockup */}
+            <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-end">
+              <div className="relative aspect-[3/4] w-36 shrink-0 overflow-hidden rounded-xl border-2 border-[#141413] bg-white shadow-[7px_7px_0px_#E61D24] sm:w-44">
+                <Image
+                  src={PROFILE.portrait}
+                  alt={`${PROFILE.fullName}, video editor portrait`}
+                  fill
+                  sizes="(max-width: 640px) 144px, 176px"
+                  className="object-cover object-top"
+                />
+              </div>
 
-            <p className="mt-5 text-base font-bold text-[#141413]">
-              I&apos;m {PROFILE.fullName}.
-            </p>
+              <div>
+                <h2 className="font-display text-[clamp(3rem,6vw,4.8rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#141413]">
+                  HELLO
+                </h2>
+                <p className="mt-3 text-base font-bold text-[#141413]">
+                  I&apos;m {PROFILE.fullName}.
+                </p>
+                <p className="mt-0.5 text-sm text-[#5C5954]">
+                  {PROFILE.roleLine}
+                </p>
+              </div>
+            </div>
 
-            <div className="mt-4 max-w-lg space-y-4 text-[15px] leading-[1.7] text-[#2D2B28] sm:text-base">
+            <div className="mt-6 max-w-lg space-y-4 text-[15px] leading-[1.7] text-[#2D2B28] sm:text-base">
               <p>
                 Editing has never just been moving clips around for me. It&apos;s how I turn raw moments into something people want to watch all the way through.
               </p>
