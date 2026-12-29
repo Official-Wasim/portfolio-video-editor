@@ -96,7 +96,7 @@ export function Navbar({ onHireClick }: { onHireClick: () => void }) {
                   {active && (
                     <motion.span
                       layoutId="nav-active-dot"
-                      className="absolute -bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#141413]"
+                      className="absolute -bottom-1.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#E61D24]"
                     />
                   )}
                 </button>
@@ -128,7 +128,7 @@ export function Navbar({ onHireClick }: { onHireClick: () => void }) {
         {/* Scroll progress hairline */}
         <motion.div
           style={{ scaleX: smoothProgress }}
-          className="h-[2px] w-full origin-left bg-[#141413]"
+          className="h-[2.5px] w-full origin-left bg-[#E61D24]"
           aria-hidden="true"
         />
       </header>

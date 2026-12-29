@@ -48,7 +48,7 @@ export function AboutAndExperience() {
         >
           <motion.div
             style={{ y: portraitY }}
-            className="relative aspect-[3/4] w-full overflow-hidden rounded-xl"
+            className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border-2 border-[#141413]/12 bg-white shadow-[10px_10px_0px_#E61D24]"
           >
             <Image
               src={PROFILE.portrait}
@@ -56,18 +56,6 @@ export function AboutAndExperience() {
               fill
               sizes="(max-width: 1024px) 90vw, 40vw"
               className="object-cover object-top"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F4F4F0] via-[#F4F4F0]/75 to-transparent"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#F4F4F0]/80 to-transparent"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#F4F4F0]/80 to-transparent"
             />
           </motion.div>
         </div>

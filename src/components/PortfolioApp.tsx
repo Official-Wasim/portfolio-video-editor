@@ -20,6 +20,7 @@ import { AboutAndExperience } from "./AboutAndExperience";
 import { ContactFooterSection } from "./ContactFooterSection";
 import { MediaModal } from "./MediaModal";
 import { WhatsAppFab } from "./WhatsAppFab";
+import { CreatorCutoutBand } from "./ZineElements";
 
 export function PortfolioApp() {
   const [selectedMedia, setSelectedMedia] = useState<MediaItem | null>(null);
@@ -45,13 +46,14 @@ export function PortfolioApp() {
       <CustomCursor />
       <Navbar onHireClick={scrollToContact} />
 
-      <main className="relative bg-[#F4F4F0]">
+      <main className="bg-graph-paper relative">
         <HeroSection
           onOpenShowreel={() =>
             handleSelectMedia(SHOWREEL_ITEM, [SHOWREEL_ITEM, ...LONG_FORM_FILMS])
           }
           onHireClick={scrollToContact}
         />
+        <CreatorCutoutBand />
         <ShowreelSection onSelectMedia={handleSelectMedia} />
         <AutoplayVideoWall onSelectMedia={handleSelectMedia} />
         <SocialReelsSection />

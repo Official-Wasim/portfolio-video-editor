@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { MoveHorizontal, Pause, Play } from "lucide-react";
 import { COLOR_GRADE_SCENES, TIMELINE_TRACKS } from "@/data/portfolio";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
+import { TornPaperEdge } from "./ZineElements";
 
 export function ColorAndTimelineSection() {
   const prefersReduced = useReducedMotion();
@@ -39,8 +40,10 @@ export function ColorAndTimelineSection() {
   return (
     <section
       id="color-craft"
-      className="w-full scroll-mt-16 bg-[#141413] py-20 text-[#F4F4F0] sm:py-28"
+      className="w-full scroll-mt-16 bg-[#0E0E0E] text-[#F4F4F0]"
     >
+      <TornPaperEdge position="top" fill="#F2F2EE" variant="a" />
+      <div className="bg-crumpled-dark py-20 sm:py-28">
       <div className="mx-auto max-w-[1360px] px-6 sm:px-10">
         <div className="mb-10 flex flex-col gap-6 border-b border-white/12 pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
@@ -226,6 +229,8 @@ export function ColorAndTimelineSection() {
           </div>
         </motion.div>
       </div>
+      </div>
+      <TornPaperEdge position="bottom" fill="#F2F2EE" variant="b" />
     </section>
   );
 }

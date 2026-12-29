@@ -15,6 +15,7 @@ import { ArrowDownRight, Play } from "lucide-react";
 import { PROFILE, SHOWREEL_CHAPTERS } from "@/data/portfolio";
 import { AsteriskMark, EditorMonogram, ToolBadge, type ToolKey } from "./Marks";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
+import { SelectionBox } from "./ZineElements";
 
 const TOOL_ORBIT: { key: ToolKey; x: number; y: number; rotate: number }[] = [
   { key: "pr", x: -135, y: -42, rotate: -10 },
@@ -72,15 +73,15 @@ export function HeroSection({
     <section
       id="hero"
       onPointerMove={handleMove}
-      className="relative flex min-h-[88vh] w-full flex-col justify-between overflow-hidden bg-[#F4F4F0] pt-24"
+      className="bg-graph-paper relative flex min-h-[88vh] w-full flex-col justify-between overflow-hidden pt-24"
     >
       <div className="mx-auto grid w-full max-w-[1360px] flex-1 grid-cols-1 items-center gap-12 px-6 py-10 sm:px-10 lg:grid-cols-12 lg:gap-10">
         {/* Left: Calm minimal editorial headline */}
         <motion.div style={{ y: textY }} className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#5C5954]">
-            <span className="h-2 w-2 rounded-full bg-emerald-600" />
+          <SelectionBox className="bg-white/90 text-xs font-semibold text-[#141413]">
+            <span className="mr-2 inline-block h-2 w-2 rounded-full bg-[#E61D24]" />
             <span>{PROFILE.availability} · {PROFILE.location.split(" (")[0]}</span>
-          </div>
+          </SelectionBox>
 
           <h1 className="mt-5 text-[clamp(2.9rem,6.8vw,5.4rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-[#141413]">
             Clean cuts,

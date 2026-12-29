@@ -143,8 +143,9 @@ export function KineticDivider({
               initial={prefersReduced ? false : { opacity: 0, y: 8 }}
               animate={isInView ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-              className="mb-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#706D67]"
+              className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#E61D24]"
             >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E61D24]" />
               {eyebrow}
             </motion.p>
           )}

@@ -6,6 +6,7 @@ import { ArrowUpRight, Check, CheckCircle2, Copy } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { AsteriskMark } from "./Marks";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
+import { TornPaperEdge } from "./ZineElements";
 
 const PROJECT_TYPES = [
   "Brand / Product video",
@@ -41,7 +42,8 @@ export function ContactFooterSection() {
   };
 
   return (
-    <div id="contact" className="w-full scroll-mt-16 bg-[#EAEAE4]">
+    <div id="contact" className="w-full scroll-mt-16 bg-[#E6E6DF]">
+      <TornPaperEdge position="top" fill="#F2F2EE" variant="b" />
       {/* Open-canvas editorial Contact band */}
       <section className="mx-auto max-w-[1360px] px-6 py-24 sm:px-10 sm:py-32">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">

@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --canvas: #f4f4f0;
-  --canvas-muted: #eaeae4;
+  --canvas: #f2f2ee;
+  --canvas-muted: #e8e8e2;
   --surface: #ffffff;
   --ink: #141413;
   --ink-secondary: #4a4844;
-  --muted: #706d67;
+  --muted: #6e6b65;
+  --accent-red: #e61d24;
   --border: rgba(20, 20, 19, 0.1);
 }
 
@@ -22,6 +23,25 @@ html {
   background-color: var(--canvas);
   color: var(--ink);
   font-size: 16px;
+}
+
+/* Graph-paper grid canvas inspired by the zine reference */
+.bg-graph-paper {
+  background-color: #f2f2ee;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Tactile crumpled matte-black paper texture for dark sections */
+.bg-crumpled-dark {
+  background-color: #0e0e0e;
+  background-image:
+    radial-gradient(ellipse at 18% 35%, rgba(255, 255, 255, 0.06), transparent 48%),
+    radial-gradient(ellipse at 78% 68%, rgba(255, 255, 255, 0.05), transparent 52%),
+    linear-gradient(128deg, rgba(255, 255, 255, 0.04) 0%, transparent 32%, rgba(0, 0, 0, 0.35) 55%, rgba(255, 255, 255, 0.03) 78%, transparent 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.14'/%3E%3C/svg%3E");
 }
 
 body {

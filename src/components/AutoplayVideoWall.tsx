@@ -10,6 +10,7 @@ import {
   type MediaItem,
 } from "@/data/portfolio";
 import { EDITORIAL_EASE, ParallaxColumn } from "./MotionPrimitives";
+import { TornPaperEdge } from "./ZineElements";
 
 function AutoplayTile({
   item,
@@ -141,8 +142,10 @@ export function AutoplayVideoWall({
   return (
     <section
       id="autoplay-wall"
-      className="w-full scroll-mt-16 bg-[#111110] py-20 text-[#F4F4F0] sm:py-28"
+      className="w-full scroll-mt-16 bg-[#0E0E0E] text-[#F4F4F0]"
     >
+      <TornPaperEdge position="top" fill="#F2F2EE" variant="b" />
+      <div className="bg-crumpled-dark py-20 sm:py-28">
       <div className="mx-auto max-w-[1360px] px-6 sm:px-10">
         <div className="mb-12 flex flex-col gap-6 border-b border-white/12 pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
@@ -213,6 +216,8 @@ export function AutoplayVideoWall({
           ))}
         </div>
       </div>
+      </div>
+      <TornPaperEdge position="bottom" fill="#F2F2EE" variant="a" />
     </section>
   );
 }
