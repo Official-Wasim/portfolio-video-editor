@@ -7,6 +7,7 @@ import { Check, Copy, Download, FileText, Mail } from "lucide-react";
 import { EXPERIENCE, PROFILE, STATS } from "@/data/portfolio";
 import { ToolBadge, type ToolKey } from "./Marks";
 import { CountUpMetric, EDITORIAL_EASE } from "./MotionPrimitives";
+import { InkStamp, MaskingTape } from "./ZineDetails";
 
 const SKILL_TOOLS: { key: ToolKey; name: string }[] = [
   { key: "pr", name: "Premiere Pro" },
@@ -49,14 +50,17 @@ export function AboutAndExperience() {
           <div>
             {/* Portrait + HELLO lockup */}
             <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-end">
-              <div className="relative aspect-[3/4] w-36 shrink-0 overflow-hidden rounded-xl border-2 border-[#141413] bg-white shadow-[7px_7px_0px_#E61D24] sm:w-44">
-                <Image
-                  src={PROFILE.portrait}
-                  alt={`${PROFILE.fullName}, video editor portrait`}
-                  fill
-                  sizes="(max-width: 640px) 144px, 176px"
-                  className="object-cover object-top"
-                />
+              <div className="relative w-36 shrink-0 sm:w-44">
+                <MaskingTape className="-top-2.5 left-1/2 -translate-x-1/2" rotate={-8} />
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border-2 border-[#141413] bg-white shadow-[7px_7px_0px_#E61D24]">
+                  <Image
+                    src={PROFILE.portrait}
+                    alt={`${PROFILE.fullName}, video editor portrait`}
+                    fill
+                    sizes="(max-width: 640px) 144px, 176px"
+                    className="object-cover object-top"
+                  />
+                </div>
               </div>
 
               <div>
@@ -169,9 +173,12 @@ export function AboutAndExperience() {
 
           {/* EXPERIENCE */}
           <div className="mt-14">
-            <h3 className="font-display text-[clamp(1.75rem,3vw,2.4rem)] font-extrabold uppercase leading-none tracking-[-0.03em] text-[#141413]">
-              EXPERIENCE
-            </h3>
+            <div className="flex items-center gap-3">
+              <h3 className="font-display text-[clamp(1.75rem,3vw,2.4rem)] font-extrabold uppercase leading-none tracking-[-0.03em] text-[#141413]">
+                EXPERIENCE
+              </h3>
+              <InkStamp label="4+ Years" rotate={-6} />
+            </div>
 
             <div className="mt-6 grid grid-cols-1 gap-7 sm:grid-cols-2">
               {EXPERIENCE.map((item) => (

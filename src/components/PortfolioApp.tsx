@@ -21,6 +21,8 @@ import { ContactFooterSection } from "./ContactFooterSection";
 import { MediaModal } from "./MediaModal";
 import { WhatsAppFab } from "./WhatsAppFab";
 import { CreatorCutoutBand } from "./ZineElements";
+import { BehindTheScenesStrip } from "./ZineDetails";
+import { KeyboardAndTimecode } from "./KeyboardShortcuts";
 
 export function PortfolioApp() {
   const [selectedMedia, setSelectedMedia] = useState<MediaItem | null>(null);
@@ -59,6 +61,7 @@ export function PortfolioApp() {
         <SocialReelsSection />
         <ClientsSection />
         <ColorAndTimelineSection />
+        <BehindTheScenesStrip />
         <AboutAndExperience />
         <ContactFooterSection />
       </main>
@@ -69,6 +72,7 @@ export function PortfolioApp() {
         onClose={() => setSelectedMedia(null)}
         onNavigate={(next) => setSelectedMedia(next)}
       />
+      <KeyboardAndTimecode />
       <WhatsAppFab />
     </MotionConfig>
   );

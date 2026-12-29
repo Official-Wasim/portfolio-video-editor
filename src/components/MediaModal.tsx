@@ -99,10 +99,14 @@ export function MediaModal({
   };
 
   useEffect(() => {
-    if (!item || !canNavigate) return;
+    if (!item) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") goPrev();
-      if (e.key === "ArrowRight") goNext();
+      if (e.key === "ArrowLeft" && canNavigate) goPrev();
+      if (e.key === "ArrowRight" && canNavigate) goNext();
+      if (e.code === "Space" && !item.videoUrl) {
+        e.preventDefault();
+        setPlaying((p) => !p);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

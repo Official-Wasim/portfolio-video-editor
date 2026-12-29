@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aryancuts.studio";
+
 const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
@@ -15,9 +17,48 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Aryan Malik — Video Editor for Brands, Creators & Films",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Aryan Malik — Video Editor & Colorist",
+    template: "%s | Aryan Malik",
+  },
   description:
-    "Freelance video editor based in Mumbai working worldwide. Commercials, documentaries, retention-focused Reels & Shorts, kinetic motion editing, and DaVinci Resolve color grading.",
+    "Video editor and colorist based in Mumbai working with brands and creators worldwide. Commercials, YouTube documentaries, short-form Reels, and DaVinci Resolve grading.",
+  keywords: [
+    "video editor",
+    "freelance video editor",
+    "colorist",
+    "DaVinci Resolve",
+    "Premiere Pro",
+    "After Effects",
+    "Reels editor",
+    "YouTube editor",
+    "Mumbai video editor",
+  ],
+  authors: [{ name: "Aryan Malik" }],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Aryan Malik",
+    title: "Aryan Malik — Video Editor & Colorist",
+    description:
+      "Commercials, YouTube documentaries, short-form Reels, and DaVinci Resolve color grading for brands and creators.",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aryan Malik — Video Editor & Colorist",
+    description:
+      "Commercials, YouTube documentaries, short-form Reels, and DaVinci Resolve color grading.",
+    creator: "@aryan.cuts",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${plusJakarta.variable} scroll-smooth`}
     >
-      <body className="min-h-screen overflow-x-clip bg-[#F4F4F0] font-sans text-[#141413] antialiased selection:bg-[#141413] selection:text-[#F4F4F0]">
+      <body className="min-h-screen overflow-x-clip bg-[#F2F2EE] font-sans text-[#141413] antialiased selection:bg-[#141413] selection:text-[#F2F2EE]">
         {children}
       </body>
     </html>

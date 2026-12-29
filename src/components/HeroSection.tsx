@@ -16,6 +16,7 @@ import { PROFILE, SHOWREEL_CHAPTERS } from "@/data/portfolio";
 import { AsteriskMark, EditorMonogram, ToolBadge, type ToolKey } from "./Marks";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
 import { SelectionBox } from "./ZineElements";
+import { HandUnderline } from "./ZineDetails";
 
 const TOOL_ORBIT: { key: ToolKey; x: number; y: number; rotate: number }[] = [
   { key: "pr", x: -135, y: -42, rotate: -10 },
@@ -85,7 +86,10 @@ export function HeroSection({
 
           <h1 className="mt-5 text-[clamp(2.9rem,6.8vw,5.4rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-[#141413]">
             Clean cuts,
-            <span className="block text-[#75726B]">good pacing.</span>
+            <span className="relative block w-fit text-[#75726B]">
+              good pacing.
+              <HandUnderline className="mt-1 max-w-[360px]" />
+            </span>
           </h1>
 
           <p className="mt-6 max-w-md text-base leading-[1.65] text-[#4A4844] sm:text-lg">
