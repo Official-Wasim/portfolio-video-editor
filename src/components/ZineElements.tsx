@@ -145,7 +145,7 @@ export function CreatorCutoutBand() {
         {/* True transparent chest-up cutout portrait breaking out past the top tear! */}
         <motion.div
           style={{ y: portraitY }}
-          className="relative z-30 -mb-6 -mt-20 w-[290px] sm:-mb-9 sm:-mt-28 sm:w-[400px] md:w-[440px]"
+          className="relative z-30 -mb-2 -mt-20 w-[290px] sm:-mb-3 sm:-mt-28 sm:w-[400px] md:w-[440px]"
         >
           <Image
             src="/assets/portrait-red-cutout.png"
