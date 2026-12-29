@@ -163,7 +163,29 @@ h4 {
   }
 }
 
-/* Subtle slow spin for asterisk icon */
+/* Smooth GPU rotating gradient ring for Instagram-style client story avatars */
+.story-ring-bg {
+  background: conic-gradient(
+    from 0deg,
+    #feda75,
+    #fa7e1e,
+    #e61d24,
+    #d62976,
+    #962fbf,
+    #4f5bd5,
+    #feda75
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-ring-spin {
+    animation: slow-spin 9s linear infinite;
+    will-change: transform;
+  }
+  .group:hover .story-ring-spin {
+    animation-duration: 2.6s;
+  }
+}
 @keyframes slow-spin {
   from {
     transform: rotate(0deg);
