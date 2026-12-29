@@ -208,7 +208,7 @@ export function HeroSection({
       </div>
 
       {/* Subtle hairline marquee ribbon */}
-      <div className="overflow-hidden border-y border-[#141413]/10 bg-[#EAEAE4]/60 py-3.5 text-[#3A3834]">
+      <div className="overflow-hidden border-t border-[#141413]/10 bg-transparent py-3.5 text-[#3A3834]">
         <div className="marquee-track items-center gap-10" data-paused="false">
           {[...MARQUEE_WORDS, ...MARQUEE_WORDS, ...MARQUEE_WORDS].map((word, idx) => (
             <span

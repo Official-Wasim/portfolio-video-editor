@@ -42,8 +42,9 @@ export function ContactFooterSection() {
   };
 
   return (
-    <div id="contact" className="w-full scroll-mt-16 bg-[#E6E6DF]">
-      <TornPaperEdge position="top" fill="#F2F2EE" variant="b" />
+    <div id="contact" className="w-full scroll-mt-16 bg-transparent">
+      <TornPaperEdge src="/assets/torn-contact.png" className="-mb-[2px]" />
+      <div className="bg-[#E6E6DF]">
       {/* Open-canvas editorial Contact band */}
       <section className="mx-auto max-w-[1360px] px-6 py-24 sm:px-10 sm:py-32">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
@@ -210,6 +211,7 @@ export function ContactFooterSection() {
           </a>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
