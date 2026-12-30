@@ -2,11 +2,7 @@
 
 import React, { useState } from "react";
 import { MotionConfig } from "framer-motion";
-import {
-  LONG_FORM_FILMS,
-  SHOWREEL_ITEM,
-  type MediaItem,
-} from "@/data/portfolio";
+import { type MediaItem } from "@/data/portfolio";
 import { SmoothScroll } from "./SmoothScroll";
 import { CinemaPreloader, CustomCursor } from "./MotionPrimitives";
 import { Navbar } from "./Navbar";
@@ -49,12 +45,8 @@ export function PortfolioApp() {
       <Navbar onHireClick={scrollToContact} />
 
       <main className="bg-graph-paper relative">
-        <HeroSection
-          onOpenShowreel={() =>
-            handleSelectMedia(SHOWREEL_ITEM, [SHOWREEL_ITEM, ...LONG_FORM_FILMS])
-          }
-          onHireClick={scrollToContact}
-        />
+        <HeroSection />
+        <AboutAndExperience />
         <CreatorCutoutBand />
         <ShowreelSection onSelectMedia={handleSelectMedia} />
         <AutoplayVideoWall onSelectMedia={handleSelectMedia} />
@@ -62,7 +54,6 @@ export function PortfolioApp() {
         <ClientsSection />
         <ColorAndTimelineSection />
         <BehindTheScenesStrip />
-        <AboutAndExperience />
         <ContactFooterSection />
       </main>
 

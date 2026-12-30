@@ -11,7 +11,7 @@ import {
 import { PROFILE } from "@/data/portfolio";
 
 /**
- * Sharp 10-point zine starburst (matches the white star glyph in the reference band).
+ * Sharp 10-point zine starburst glyph.
  */
 export function StarburstIcon({
   className = "w-8 h-8",
@@ -31,8 +31,8 @@ export function StarburstIcon({
 }
 
 /**
- * REAL organic hand-ripped paper edge PNG with transparent top/bottom so the
- * continuous graph-paper grid shows seamlessly RIGHT through every jagged fiber tear!
+ * Real organic hand-ripped paper edge PNG with transparent background
+ * so the continuous graph-paper grid shows seamlessly right through every tear.
  */
 export function TornPaperEdge({
   src,
@@ -80,12 +80,11 @@ export function SelectionBox({
 }
 
 /**
- * SIGNATURE SHOWSTOPPER BAND:
- * - Seamless transparent organic ripped-paper PNGs exposing the live graph-paper grid
- * - Deep crumpled charcoal-black full-bleed center band
- * - Sweeping slightly-tilted white scroll-linked marquee + starbursts
- * - True transparent chest-up cutout portrait with sharp jagged crimson-red (#E61D24) halo
- *   breaking dynamically UP past the torn paper edge!
+ * Exact reference Image 3 band:
+ * - Organic ripped graph-paper top & bottom transitions
+ * - Deep crumpled matte-black paper background
+ * - Curved/tilted sweeping white display text: FOLIO  [red-halo portrait]  2026
+ * - Red jagged sticker halo + chest-up portrait breaking dramatically UP over the top tear!
  */
 export function CreatorCutoutBand() {
   const ref = useRef<HTMLDivElement>(null);
@@ -98,54 +97,42 @@ export function CreatorCutoutBand() {
   const marqueeX = useTransform(
     scrollYProgress,
     [0, 1],
-    prefersReduced ? ["0%", "0%"] : ["-10%", "8%"]
+    prefersReduced ? ["0%", "0%"] : ["-5%", "5%"]
   );
   const portraitY = useTransform(
     scrollYProgress,
     [0, 1],
-    prefersReduced ? [0, 0] : [22, -20]
+    prefersReduced ? [0, 0] : [18, -16]
   );
 
   return (
     <section
       ref={ref}
-      aria-label="Featured editor banner"
-      className="relative w-full overflow-x-clip bg-transparent"
+      aria-label="Portfolio 2026 featured banner"
+      className="relative z-10 -mt-8 w-full overflow-x-clip bg-transparent sm:-mt-12"
     >
-      {/* Top organic torn paper edge — transparent above so graph grid continues uninterrupted! */}
+      {/* Top organic torn paper edge */}
       <TornPaperEdge src="/assets/torn-top-1.png" className="-mb-[2px]" />
 
-      <div className="bg-crumpled-dark relative flex min-h-[340px] w-full items-end justify-center overflow-visible sm:min-h-[420px]">
-        {/* Decorative transform bounding box accent */}
-        <div className="pointer-events-none absolute left-6 top-4 z-30 hidden sm:block lg:left-14">
-          <SelectionBox className="bg-[#F2F2EE] text-[10px] font-bold uppercase tracking-[0.08em] text-[#141413] shadow-md">
-            {PROFILE.roleLine}
-          </SelectionBox>
-        </div>
-
-        {/* Massive sweeping tilted white display marquee behind portrait */}
+      <div className="bg-crumpled-dark relative flex min-h-[340px] w-full items-end justify-center overflow-visible sm:min-h-[430px]">
+        {/* Sweeping white FOLIO  ·  2026 display text curving subtly behind portrait */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center overflow-hidden"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
         >
           <motion.div
             style={{ x: marqueeX }}
-            className="flex min-w-max -rotate-2 items-center gap-8 whitespace-nowrap font-display text-[clamp(4.4rem,13vw,11rem)] font-extrabold uppercase leading-none tracking-[-0.04em] text-[#F7F7F3] sm:gap-12"
+            className="flex min-w-max -rotate-2 items-center gap-[clamp(14rem,28vw,28rem)] whitespace-nowrap font-display text-[clamp(4.8rem,13vw,11.5rem)] font-black uppercase leading-none tracking-[-0.04em] text-[#F7F7F3]"
           >
-            <span>EDITOR</span>
-            <StarburstIcon className="h-12 w-12 shrink-0 sm:h-20 sm:w-20" color="#F7F7F3" />
-            <span>STORYTELLER</span>
-            <StarburstIcon className="h-12 w-12 shrink-0 sm:h-20 sm:w-20" color="#F7F7F3" />
-            <span>COLORIST</span>
-            <StarburstIcon className="h-12 w-12 shrink-0 sm:h-20 sm:w-20" color="#F7F7F3" />
-            <span>EDITOR</span>
+            <span>FOLIO</span>
+            <span>2026</span>
           </motion.div>
         </div>
 
-        {/* True transparent chest-up cutout portrait breaking out past the top tear! */}
+        {/* Red-halo portrait cutout peeking up across the top ripped paper edge */}
         <motion.div
           style={{ y: portraitY }}
-          className="relative z-30 -mb-2 -mt-20 w-[290px] sm:-mb-3 sm:-mt-28 sm:w-[400px] md:w-[440px]"
+          className="relative z-30 -mb-2 -mt-28 w-[300px] sm:-mb-3 sm:-mt-40 sm:w-[410px] md:w-[460px]"
         >
           <Image
             src="/assets/portrait-red-cutout.png"
@@ -158,7 +145,7 @@ export function CreatorCutoutBand() {
         </motion.div>
       </div>
 
-      {/* Bottom organic torn paper edge — transparent below so graph grid continues uninterrupted! */}
+      {/* Bottom organic torn paper edge */}
       <TornPaperEdge src="/assets/torn-bottom-1.png" className="-mt-[2px]" />
     </section>
   );

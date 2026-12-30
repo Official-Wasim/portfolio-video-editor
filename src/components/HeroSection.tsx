@@ -1,230 +1,151 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Image from "next/image";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { ArrowDownRight, Play } from "lucide-react";
-import { PROFILE, SHOWREEL_CHAPTERS } from "@/data/portfolio";
-import { AsteriskMark, EditorMonogram, ToolBadge, type ToolKey } from "./Marks";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { PROFILE } from "@/data/portfolio";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
-import { SelectionBox } from "./ZineElements";
-import { HandUnderline } from "./ZineDetails";
 
-const TOOL_ORBIT: { key: ToolKey; x: number; y: number; rotate: number }[] = [
-  { key: "pr", x: -135, y: -42, rotate: -10 },
-  { key: "ae", x: 135, y: -42, rotate: 9 },
-  { key: "resolve", x: 0, y: 108, rotate: -4 },
-];
+/**
+ * The 3 iconic solid black editorial glyphs matching the reference:
+ * 8-point starburst · 4-point sparkle diamond · 4-leaf clover
+ */
+export function EditorialGlyphTrio({ className = "" }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`flex items-center justify-center gap-3 text-[#141413] sm:gap-4 ${className}`}
+    >
+      {/* 8-point sharp starburst */}
+      <svg viewBox="0 0 36 36" fill="currentColor" className="h-7 w-7 sm:h-9 sm:w-9">
+        <path d="M18 0l2.8 11.2L30.7 5.3l-5.9 9.9L36 18l-11.2 2.8 5.9 9.9-9.9-5.9L18 36l-2.8-11.2-9.9 5.9 5.9-9.9L0 18l11.2-2.8-5.9-9.9 9.9 5.9L18 0z" />
+      </svg>
+      {/* 4-point sparkle diamond */}
+      <svg viewBox="0 0 36 36" fill="currentColor" className="h-7 w-7 sm:h-9 sm:w-9">
+        <path d="M18 1C19.8 11.2 24.8 16.2 35 18C24.8 19.8 19.8 24.8 18 35C16.2 24.8 11.2 19.8 1 18C11.2 16.2 16.2 11.2 18 1Z" />
+      </svg>
+      {/* Rounded 4-leaf clover */}
+      <svg viewBox="0 0 36 36" fill="currentColor" className="h-7 w-7 sm:h-9 sm:w-9">
+        <circle cx="18" cy="9.8" r="6.2" />
+        <circle cx="18" cy="26.2" r="6.2" />
+        <circle cx="9.8" cy="18" r="6.2" />
+        <circle cx="26.2" cy="18" r="6.2" />
+        <rect x="13" y="13" width="10" height="10" />
+      </svg>
+    </div>
+  );
+}
 
-const MARQUEE_WORDS = [
-  "Commercials",
-  "YouTube Videos",
-  "Reels & Shorts",
-  "Live Music",
-  "Documentaries",
-  "Color Grading",
-  "Sound Design",
-];
-
-export function HeroSection({
-  onOpenShowreel,
-  onHireClick,
-}: {
-  onOpenShowreel: () => void;
-  onHireClick: () => void;
-}) {
+/**
+ * Exact reference Hero lockup:
+ *   VIDEO EDITOR / COLORIST                   2026
+ *   PORTF   [illustrated B&W head avatar]     LIO
+ *                       ↖ Aryan Malik (handwritten)
+ *                          ✸ ✦ ♣
+ */
+export function HeroSection() {
   const prefersReduced = useReducedMotion();
-  const [frameIdx, setFrameIdx] = useState(0);
-  const [showTools, setShowTools] = useState(false);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const sx = useSpring(mouseX, { damping: 24, stiffness: 180 });
-  const sy = useSpring(mouseY, { damping: 24, stiffness: 180 });
-  const tiltX = useTransform(sy, [-0.5, 0.5], [4, -4]);
-  const tiltY = useTransform(sx, [-0.5, 0.5], [-5, 5]);
-
   const { scrollY } = useScroll();
-  const textY = useTransform(scrollY, [0, 500], prefersReduced ? [0, 0] : [0, 40]);
-
-  useEffect(() => {
-    if (prefersReduced) return;
-    const id = window.setInterval(() => {
-      setFrameIdx((i) => (i + 1) % SHOWREEL_CHAPTERS.length);
-    }, 2800);
-    return () => window.clearInterval(id);
-  }, [prefersReduced]);
-
-  const handleMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (prefersReduced || e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mouseX.set((e.clientX - r.left) / r.width - 0.5);
-    mouseY.set((e.clientY - r.top) / r.height - 0.5);
-  };
+  const lockupY = useTransform(
+    scrollY,
+    [0, 500],
+    prefersReduced ? [0, 0] : [0, 32]
+  );
 
   return (
     <section
       id="hero"
-      onPointerMove={handleMove}
-      className="bg-graph-paper relative flex min-h-[88vh] w-full flex-col justify-between overflow-hidden pt-24"
+      className="relative flex min-h-[78vh] w-full flex-col items-center justify-center overflow-hidden px-4 pb-10 pt-28 sm:min-h-[84vh] sm:px-10 sm:pb-16 sm:pt-32"
     >
-      <div className="mx-auto grid w-full max-w-[1360px] flex-1 grid-cols-1 items-center gap-12 px-6 py-10 sm:px-10 lg:grid-cols-12 lg:gap-10">
-        {/* Left: Calm minimal editorial headline */}
-        <motion.div style={{ y: textY }} className="lg:col-span-6">
-          <SelectionBox className="bg-white/90 text-xs font-semibold text-[#141413]">
-            <span className="mr-2 inline-block h-2 w-2 rounded-full bg-[#E61D24]" />
-            <span>{PROFILE.availability} · {PROFILE.location.split(" (")[0]}</span>
-          </SelectionBox>
+      <motion.div
+        style={{ y: lockupY }}
+        initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+        className="mx-auto flex w-full max-w-[1220px] flex-col items-center"
+      >
+        {/* Wordmark lockup grid with top metadata labels */}
+        <div className="relative flex w-full flex-col items-center">
+          {/* Top labels aligned directly above PORTF and LIO */}
+          <div className="mb-1 flex w-full max-w-[1120px] items-center justify-between px-1 text-[10px] font-extrabold uppercase tracking-[0.06em] text-[#141413] sm:mb-2 sm:text-base md:text-lg lg:text-[21px]">
+            <span>VIDEO EDITOR / COLORIST</span>
+            <span>2026</span>
+          </div>
 
-          <h1 className="mt-5 text-[clamp(2.9rem,6.8vw,5.4rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-[#141413]">
-            Clean cuts,
-            <span className="relative block w-fit text-[#75726B]">
-              good pacing.
-              <HandUnderline className="mt-1 max-w-[360px]" />
+          {/* Centerpiece: PORTF [B&W Illustrated Face] LIO */}
+          <h1
+            aria-label={`Portfolio 2026 — ${PROFILE.fullName}`}
+            className="flex w-full max-w-[1120px] items-center justify-center font-display font-black uppercase leading-[0.82] tracking-[-0.045em] text-[#141413]"
+          >
+            <span className="select-none text-[clamp(3.1rem,11.8vw,10.2rem)]">
+              PORTF
+            </span>
+
+            {/* Illustrated B&W head replacing the "O" */}
+            <motion.span
+              whileHover={prefersReduced ? undefined : { rotate: [-2, 3, -2, 0], scale: 1.05 }}
+              transition={{ duration: 0.5 }}
+              className="relative -mx-[0.02em] -my-[0.22em] inline-block h-[clamp(5.2rem,16vw,13.5rem)] w-[clamp(3.6rem,11vw,9.2rem)] shrink-0"
+            >
+              <Image
+                src="/assets/hero-avatar-bw.png"
+                alt={`${PROFILE.fullName} illustrated portrait`}
+                fill
+                priority
+                sizes="(max-width: 640px) 90px, 160px"
+                className="select-none object-contain object-center"
+              />
+            </motion.span>
+
+            <span className="select-none text-[clamp(3.1rem,11.8vw,10.2rem)]">
+              LIO
             </span>
           </h1>
 
-          <p className="mt-6 max-w-md text-base leading-[1.65] text-[#4A4844] sm:text-lg">
-            {PROFILE.tagline}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onOpenShowreel}
-              data-cursor="Play"
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#141413] px-6 py-3.5 text-sm font-semibold text-[#F4F4F0] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+          {/* Hand-drawn curved arrow + cursive signature beneath the head */}
+          <div className="mt-1 flex items-start justify-center pl-[14%] sm:mt-2 sm:pl-[12%]">
+            <svg
+              viewBox="0 0 64 56"
+              fill="none"
+              aria-hidden="true"
+              className="-mt-1 mr-1 h-9 w-10 shrink-0 text-[#141413] sm:h-12 sm:w-14"
             >
-              <Play className="h-4 w-4 fill-current" />
-              <span>Watch showreel</span>
-            </button>
+              <motion.path
+                d="M58 50 C 24 48, 12 32, 16 6"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.65, delay: 0.25, ease: EDITORIAL_EASE }}
+              />
+              <motion.path
+                d="M8 14 L16 5 L24 14"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.35, delay: 0.72, ease: EDITORIAL_EASE }}
+              />
+            </svg>
 
-            <button
-              type="button"
-              onClick={onHireClick}
-              className="inline-flex items-center gap-1.5 rounded-full px-5 py-3.5 text-sm font-semibold text-[#141413] underline-offset-4 hover:underline"
+            <motion.span
+              initial={prefersReduced ? false : { opacity: 0, x: -6 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.45, delay: 0.45 }}
+              style={{ fontFamily: "var(--font-script)" }}
+              className="mt-5 -rotate-3 text-2xl font-semibold text-[#141413] sm:mt-7 sm:text-4xl"
             >
-              <span>Get in touch</span>
-              <ArrowDownRight className="h-4 w-4" />
-            </button>
-          </div>
-        </motion.div>
-
-        {/* Right: Interactive 3D-tilt live teaser reel card OR morphing tools view */}
-        <div
-          className="relative flex flex-col items-center justify-center lg:col-span-6"
-          style={{ perspective: 1100 }}
-        >
-          <AnimatePresence mode="wait">
-            {!showTools ? (
-              <motion.button
-                key="reel-window"
-                type="button"
-                onClick={onOpenShowreel}
-                data-cursor="Watch"
-                style={{ rotateX: tiltX, rotateY: tiltY }}
-                initial={prefersReduced ? false : { opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-                className="group relative aspect-[16/10] w-full max-w-[600px] overflow-hidden rounded-2xl bg-[#141413] shadow-[0_28px_70px_rgba(0,0,0,0.16)]"
-              >
-                {SHOWREEL_CHAPTERS.map((chap, idx) => (
-                  <motion.div
-                    key={chap.image}
-                    animate={{ opacity: idx === frameIdx ? 1 : 0 }}
-                    transition={{ duration: 0.55 }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={chap.image}
-                      alt={chap.label}
-                      fill
-                      priority={idx === 0}
-                      sizes="(max-width: 1024px) 100vw, 48vw"
-                      className="ken-burns-active object-cover"
-                    />
-                  </motion.div>
-                ))}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-[#141413] shadow-xl transition-transform duration-300 group-hover:scale-110">
-                    <Play className="ml-0.5 h-6 w-6 fill-current" />
-                  </span>
-                </div>
-                <div className="absolute inset-x-5 bottom-4 flex items-center justify-between text-xs font-medium text-white/90">
-                  <span>Showreel 2026</span>
-                  <span className="tabular-nums">01:32</span>
-                </div>
-              </motion.button>
-            ) : (
-              <motion.div
-                key="tools-window"
-                initial={{ opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.92 }}
-                transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
-                className="relative flex aspect-[16/10] w-full max-w-[600px] items-center justify-center rounded-2xl border border-[#141413]/10 bg-[#EAEAE4]"
-              >
-                <EditorMonogram className="h-24 w-28" />
-                {TOOL_ORBIT.map((t) => (
-                  <motion.div
-                    key={t.key}
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1, x: t.x, y: t.y, rotate: t.rotate }}
-                    transition={{ type: "spring", stiffness: 220, damping: 18 }}
-                    className="absolute"
-                  >
-                    <ToolBadge tool={t.key} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Subtle switcher below teaser */}
-          <div className="mt-4 flex items-center gap-4 text-xs font-medium text-[#5C5954]">
-            <button
-              type="button"
-              onClick={() => setShowTools(false)}
-              className={!showTools ? "font-semibold text-[#141413] underline underline-offset-4" : "hover:text-[#141413]"}
-            >
-              Showreel preview
-            </button>
-            <span className="text-[#C4C0B8]">·</span>
-            <button
-              type="button"
-              onClick={() => setShowTools(true)}
-              className={showTools ? "font-semibold text-[#141413] underline underline-offset-4" : "hover:text-[#141413]"}
-            >
-              Software I use
-            </button>
+              {PROFILE.fullName}
+            </motion.span>
           </div>
         </div>
-      </div>
 
-      {/* Subtle hairline marquee ribbon */}
-      <div className="overflow-hidden border-t border-[#141413]/10 bg-transparent py-3.5 text-[#3A3834]">
-        <div className="marquee-track items-center gap-10" data-paused="false">
-          {[...MARQUEE_WORDS, ...MARQUEE_WORDS, ...MARQUEE_WORDS].map((word, idx) => (
-            <span
-              key={`${word}-${idx}`}
-              className="flex items-center gap-10 whitespace-nowrap text-xs font-medium tracking-[0.02em]"
-            >
-              <span>{word}</span>
-              <AsteriskMark className="h-2.5 w-2.5 opacity-40" />
-            </span>
-          ))}
-        </div>
-      </div>
+        {/* Center 3-glyph divider matching the exact bottom of Image 1 / top of Image 2 */}
+        <EditorialGlyphTrio className="mt-10 sm:mt-16" />
+      </motion.div>
     </section>
   );
 }
