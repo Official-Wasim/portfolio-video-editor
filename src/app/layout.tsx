@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Caveat, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aryancuts.studio";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://faisalcuts.studio";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -25,8 +25,8 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Aryan Malik — Video Editor & Storyteller",
-    template: "%s | Aryan Malik",
+    default: "Faisal Shah — Video Editor & Storyteller",
+    template: "%s | Faisal Shah",
   },
   description:
     "Video editor based in Mumbai working with brands and creators worldwide. Commercials, YouTube documentaries, short-form Reels, motion edits, and sound design.",
@@ -41,25 +41,25 @@ export const metadata: Metadata = {
     "commercial video editor",
     "Mumbai video editor",
   ],
-  authors: [{ name: "Aryan Malik" }],
+  authors: [{ name: "Faisal Shah" }],
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Aryan Malik",
-    title: "Aryan Malik — Video Editor & Storyteller",
+    siteName: "Faisal Shah",
+    title: "Faisal Shah — Video Editor & Storyteller",
     description:
       "Commercials, YouTube documentaries, short-form Reels, motion edits, and sound design for brands and creators.",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aryan Malik — Video Editor & Storyteller",
+    title: "Faisal Shah — Video Editor & Storyteller",
     description:
       "Commercials, YouTube documentaries, short-form Reels, and motion editing.",
-    creator: "@aryan.cuts",
+    creator: "@faisal.cuts",
   },
   robots: {
     index: true,

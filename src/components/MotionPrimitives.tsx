@@ -64,7 +64,7 @@ export function CinemaPreloader({ onComplete }: { onComplete?: () => void }) {
           <div className="flex items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white/65">
             <span className="inline-flex items-center gap-2 text-white">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#E61D24]" />
-              <span>REC · ARYAN MALIK</span>
+              <span>REC · FAISAL SHAH</span>
             </span>
             <span>24 FPS · 4K</span>
           </div>

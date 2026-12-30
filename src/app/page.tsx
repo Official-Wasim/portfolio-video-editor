@@ -1,7 +1,7 @@
 import { PortfolioApp } from "@/components/PortfolioApp";
 import { PROFILE } from "@/data/portfolio";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aryancuts.studio";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://faisalcuts.studio";
 
 const jsonLd = {
   "@context": "https://schema.org",

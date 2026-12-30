@@ -64,14 +64,14 @@ export type SocialReel = {
 };
 
 export const PROFILE = {
-  firstName: "Aryan",
-  lastName: "Malik",
-  fullName: "Aryan Malik",
+  firstName: "Faisal",
+  lastName: "Shah",
+  fullName: "Faisal Shah",
   roleLine: "Video Editor & Storyteller",
   tagline:
     "I cut commercials, YouTube videos, and short reels for brands and creators.",
   bioPrimary:
-    "Hi, I'm Aryan. I've spent the last four years editing video in Premiere Pro, After Effects, and DaVinci Resolve.",
+    "Hi, I'm Faisal. I've spent the last four years editing video in Premiere Pro, After Effects, and DaVinci Resolve.",
   bioSecondary:
     "I like keeping edits clean and well paced. Good rhythm, clear audio, tight cuts, and cutting anything that slows the story down.",
   portrait: "/assets/portrait-editor.jpg",
@@ -79,13 +79,13 @@ export const PROFILE = {
   location: "Mumbai, India (working remotely worldwide)",
   timezone: "IST (GMT+5:30)",
   turnaround: "1 to 2 days for short reels, about a week for long form",
-  email: "hello@aryancuts.studio",
-  handle: "@aryan.cuts",
+  email: "hello@faisalcuts.studio",
+  handle: "@faisal.cuts",
   phone: "+91 98204 51092",
   whatsappNumber: "919820451092",
-  whatsappMessage: "Hi Aryan, I saw your portfolio and would love to talk about a video editing project.",
+  whatsappMessage: "Hi Faisal, I saw your portfolio and would love to talk about a video editing project.",
   resumeViewUrl: "/resume",
-  resumePdfUrl: "/Aryan-Malik-Resume.pdf",
+  resumePdfUrl: "/Faisal-Shah-Resume.pdf",
   availability: "Open for new projects",
   services: [
     "Brand & Product Films",
@@ -96,11 +96,11 @@ export const PROFILE = {
     "Sound Design & Mixing",
   ],
   socials: [
-    { label: "Instagram", href: "https://instagram.com", handle: "@aryan.cuts" },
-    { label: "YouTube", href: "https://youtube.com", handle: "@aryancuts" },
-    { label: "Facebook", href: "https://facebook.com", handle: "fb.com/aryancuts" },
-    { label: "Vimeo", href: "https://vimeo.com", handle: "vimeo.com/aryancuts" },
-    { label: "LinkedIn", href: "https://linkedin.com", handle: "/in/aryanmalik-edit" },
+    { label: "Instagram", href: "https://instagram.com", handle: "@faisal.cuts" },
+    { label: "YouTube", href: "https://youtube.com", handle: "@faisalcuts" },
+    { label: "Facebook", href: "https://facebook.com", handle: "fb.com/faisalcuts" },
+    { label: "Vimeo", href: "https://vimeo.com", handle: "vimeo.com/faisalcuts" },
+    { label: "LinkedIn", href: "https://linkedin.com", handle: "/in/faisalshah-edit" },
   ],
 };
 
@@ -508,7 +508,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "t-2",
     quote:
-      "Our watch time went up right after Aryan started editing our live sets. Easy to work with and always on time.",
+      "Our watch time went up right after Faisal started editing our live sets. Easy to work with and always on time.",
     author: "Meera Nair",
     role: "Producer",
     company: "Noor Live",
@@ -529,8 +529,8 @@ export const SOCIAL_REELS: SocialReel[] = [
   {
     id: "soc-ig-1",
     platform: "instagram",
-    creatorName: "Aryan Malik",
-    handle: "@aryan.cuts",
+    creatorName: "Faisal Shah",
+    handle: "@faisal.cuts",
     profileUrl: "https://instagram.com",
     postUrl: "https://instagram.com",
     image: "/assets/short-chef-plate.jpg",
@@ -545,8 +545,8 @@ export const SOCIAL_REELS: SocialReel[] = [
   {
     id: "soc-yt-1",
     platform: "youtube",
-    creatorName: "Aryan Cuts",
-    handle: "@aryancuts",
+    creatorName: "Faisal Cuts",
+    handle: "@faisalcuts",
     profileUrl: "https://youtube.com",
     postUrl: "https://youtube.com",
     image: "/assets/short-creator-cyan.jpg",
@@ -561,8 +561,8 @@ export const SOCIAL_REELS: SocialReel[] = [
   {
     id: "soc-fb-1",
     platform: "facebook",
-    creatorName: "Aryan Malik",
-    handle: "fb.com/aryancuts",
+    creatorName: "Faisal Shah",
+    handle: "fb.com/faisalcuts",
     profileUrl: "https://facebook.com",
     postUrl: "https://facebook.com",
     image: "/assets/longform-auto.jpg",
@@ -577,8 +577,8 @@ export const SOCIAL_REELS: SocialReel[] = [
   {
     id: "soc-ig-2",
     platform: "instagram",
-    creatorName: "Aryan Malik",
-    handle: "@aryan.cuts",
+    creatorName: "Faisal Shah",
+    handle: "@faisal.cuts",
     profileUrl: "https://instagram.com",
     postUrl: "https://instagram.com",
     image: "/assets/grade-street.jpg",
@@ -593,8 +593,8 @@ export const SOCIAL_REELS: SocialReel[] = [
   {
     id: "soc-yt-2",
     platform: "youtube",
-    creatorName: "Aryan Cuts",
-    handle: "@aryancuts",
+    creatorName: "Faisal Cuts",
+    handle: "@faisalcuts",
     profileUrl: "https://youtube.com",
     postUrl: "https://youtube.com",
     image: "/assets/longform-music.jpg",
@@ -609,8 +609,8 @@ export const SOCIAL_REELS: SocialReel[] = [
   {
     id: "soc-fb-2",
     platform: "facebook",
-    creatorName: "Aryan Malik",
-    handle: "fb.com/aryancuts",
+    creatorName: "Faisal Shah",
+    handle: "fb.com/faisalcuts",
     profileUrl: "https://facebook.com",
     postUrl: "https://facebook.com",
     image: "/assets/motion-purple-ui.jpg",

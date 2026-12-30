@@ -22,7 +22,7 @@ export function HeroSection() {
     prefersReduced ? [0, 0] : [0, 28]
   );
 
-  // Smooth typewriter effect for the cursive signature name
+  // Calm, deliberate typewriter effect after preloader finishes
   useEffect(() => {
     if (prefersReduced) return;
     let i = 0;
@@ -34,8 +34,8 @@ export function HeroSection() {
         if (i >= fullName.length) {
           window.clearInterval(intervalId);
         }
-      }, 95);
-    }, 550);
+      }, 165);
+    }, 900);
 
     return () => {
       window.clearTimeout(startDelay);
