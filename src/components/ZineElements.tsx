@@ -129,7 +129,7 @@ export function CreatorCutoutBand() {
         {/* Continuous italic white marquee ribbon with 3-glyph separators */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center overflow-hidden"
+          className="pointer-events-none absolute inset-0 flex -translate-y-5 items-center overflow-hidden sm:-translate-y-7"
         >
           <div
             className="marquee-track -rotate-[1.5deg] items-center gap-8 sm:gap-12"
@@ -155,7 +155,8 @@ export function CreatorCutoutBand() {
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55 }}
-          className="relative z-20 -mt-36 w-[290px] sm:-mt-44 sm:w-[390px] md:-mt-52 md:w-[445px]"
+          style={{ clipPath: "inset(0 0 28px 0)" }}
+          className="relative z-20 -mt-36 mb-0 w-[290px] sm:-mt-44 sm:w-[390px] md:-mt-52 md:w-[445px]"
         >
           <Image
             src="/assets/portrait-red-cutout.png"
