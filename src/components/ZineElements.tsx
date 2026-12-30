@@ -1,13 +1,8 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Image from "next/image";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/data/portfolio";
 
 /**
@@ -31,8 +26,31 @@ export function StarburstIcon({
 }
 
 /**
+ * The 3 iconic white editorial glyphs inside the dark ribbon marquee.
+ */
+function WhiteGlyphTrio() {
+  return (
+    <span className="inline-flex shrink-0 items-center gap-3 text-[#F7F7F3] sm:gap-4" aria-hidden="true">
+      <svg viewBox="0 0 36 36" fill="currentColor" className="h-9 w-9 sm:h-12 sm:w-12 md:h-14 md:w-14">
+        <path d="M18 0l2.8 11.2L30.7 5.3l-5.9 9.9L36 18l-11.2 2.8 5.9 9.9-9.9-5.9L18 36l-2.8-11.2-9.9 5.9 5.9-9.9L0 18l11.2-2.8-5.9-9.9 9.9 5.9L18 0z" />
+      </svg>
+      <svg viewBox="0 0 36 36" fill="currentColor" className="h-9 w-9 sm:h-12 sm:w-12 md:h-14 md:w-14">
+        <path d="M18 1C19.8 11.2 24.8 16.2 35 18C24.8 19.8 19.8 24.8 18 35C16.2 24.8 11.2 19.8 1 18C11.2 16.2 16.2 11.2 18 1Z" />
+      </svg>
+      <svg viewBox="0 0 36 36" fill="currentColor" className="h-9 w-9 sm:h-12 sm:w-12 md:h-14 md:w-14">
+        <circle cx="18" cy="9.8" r="6.2" />
+        <circle cx="18" cy="26.2" r="6.2" />
+        <circle cx="9.8" cy="18" r="6.2" />
+        <circle cx="26.2" cy="18" r="6.2" />
+        <rect x="13" y="13" width="10" height="10" />
+      </svg>
+    </span>
+  );
+}
+
+/**
  * Real organic hand-ripped paper edge PNG with transparent background
- * so the continuous graph-paper grid shows seamlessly right through every tear.
+ * so the continuous background pattern shows seamlessly right through every tear.
  */
 export function TornPaperEdge({
   src,
@@ -80,59 +98,64 @@ export function SelectionBox({
 }
 
 /**
- * Exact reference Image 3 band:
- * - Organic ripped graph-paper top & bottom transitions
- * - Deep crumpled matte-black paper background
- * - Curved/tilted sweeping white display text: FOLIO  [red-halo portrait]  2026
- * - Red jagged sticker halo + chest-up portrait breaking dramatically UP over the top tear!
+ * EXACT reference stacking order:
+ *   z-10 : Top torn-paper edge (standing portrait above flows straight onto it)
+ *   z-20 : Dark crumpled band + continuous italic white marquee with ✸ ✦ ♣ glyphs
+ *   z-25 : Red-halo portrait cutout rising UP ABOVE the top torn paper edge
+ *   z-30 : Bottom torn-paper edge (#F5F1EA) overlapping cleanly IN FRONT of the bottom shoulders!
  */
 export function CreatorCutoutBand() {
-  const ref = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
 
-  const marqueeX = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReduced ? ["0%", "0%"] : ["-5%", "5%"]
-  );
-  const portraitY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReduced ? [0, 0] : [18, -16]
-  );
+  const words = [
+    "VIDEO EDITOR",
+    "COLORIST",
+    "STORYTELLER",
+    "VIDEO EDITOR",
+    "COLORIST",
+    "STORYTELLER",
+  ];
 
   return (
     <section
-      ref={ref}
-      aria-label="Portfolio 2026 featured banner"
-      className="relative z-10 w-full overflow-x-clip bg-transparent"
+      aria-label="Featured editor banner"
+      className="relative z-10 -mt-10 w-full overflow-x-clip bg-transparent sm:-mt-14"
     >
-      {/* Top organic torn paper edge */}
-      <TornPaperEdge src="/assets/torn-top-1.png" className="-mb-[2px]" />
+      {/* Top organic torn paper edge (portrait breaks out in front of it!) */}
+      <TornPaperEdge src="/assets/torn-top-1.png" className="z-10 -mb-[2px]" />
 
-      <div className="bg-crumpled-dark relative flex min-h-[340px] w-full items-end justify-center overflow-visible sm:min-h-[430px]">
-        {/* Sweeping white FOLIO  ·  2026 display text curving subtly behind portrait */}
+      {/* Dark crumpled full-bleed center band */}
+      <div className="bg-crumpled-dark relative z-10 flex h-[300px] w-full items-end justify-center overflow-visible sm:h-[360px] md:h-[400px]">
+        {/* Continuous italic white marquee ribbon with 3-glyph separators */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+          className="pointer-events-none absolute inset-0 flex items-center overflow-hidden"
         >
-          <motion.div
-            style={{ x: marqueeX }}
-            className="flex min-w-max -rotate-2 items-center gap-[clamp(11rem,23vw,23rem)] whitespace-nowrap font-display text-[clamp(4.4rem,12vw,10.5rem)] font-black uppercase leading-none tracking-[-0.04em] text-[#F7F7F3]"
+          <div
+            className="marquee-track -rotate-[1.5deg] items-center gap-8 sm:gap-12"
+            data-paused={prefersReduced ? "true" : "false"}
           >
-            <span>FOLIO</span>
-            <span>2026</span>
-          </motion.div>
+            {words.map((word, i) => (
+              <span
+                key={`${word}-${i}`}
+                className="flex shrink-0 items-center gap-8 sm:gap-12"
+              >
+                <span className="whitespace-nowrap font-display text-[clamp(4.4rem,10.5vw,9.2rem)] font-black italic uppercase leading-none tracking-[-0.04em] text-[#F7F7F3]">
+                  {word}
+                </span>
+                <WhiteGlyphTrio />
+              </span>
+            ))}
+          </div>
         </div>
 
-        {/* Red-halo portrait cutout peeking dramatically up past the top ripped paper edge */}
+        {/* Red-halo portrait cutout rising clearly ABOVE the top tear & tucked BEHIND the bottom tear! */}
         <motion.div
-          style={{ y: portraitY }}
-          className="relative z-30 -mb-2 -mt-36 w-[300px] sm:-mb-3 sm:-mt-48 sm:w-[410px] md:-mt-56 md:w-[460px]"
+          initial={prefersReduced ? false : { y: 18, opacity: 0.9 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="relative z-20 -mt-40 w-[300px] sm:-mt-48 sm:w-[410px] md:-mt-56 md:w-[470px]"
         >
           <Image
             src="/assets/portrait-red-cutout.png"
@@ -140,13 +163,16 @@ export function CreatorCutoutBand() {
             width={608}
             height={593}
             priority
-            className="h-auto w-full select-none drop-shadow-[0_24px_38px_rgba(0,0,0,0.45)]"
+            className="h-auto w-full select-none drop-shadow-[0_20px_32px_rgba(0,0,0,0.45)]"
           />
         </motion.div>
       </div>
 
-      {/* Bottom organic torn paper edge */}
-      <TornPaperEdge src="/assets/torn-bottom-1.png" className="-mt-[2px]" />
+      {/* Bottom warm cream ripped-paper edge overlapping IN FRONT of the bottom shoulders */}
+      <TornPaperEdge
+        src="/assets/torn-bottom-cover.png"
+        className="z-30 -mt-12 sm:-mt-16 md:-mt-20"
+      />
     </section>
   );
 }
