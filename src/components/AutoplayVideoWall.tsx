@@ -184,35 +184,23 @@ export function AutoplayVideoWall({
             </button>
           </div>
 
-          {/* 5-column autoplay row */}
+          {/* 3 uniform 5-column autoplay rows (15 compact vertical reels) */}
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {AUTOPLAY_WALL_5.map((item, idx) => (
+            {[
+              ...allReels,
+              ...allReels.slice(0, 7).map((r, i) => ({
+                ...r,
+                id: `${r.id}-row-${i}`,
+              })),
+            ].map((item, idx) => (
               <AutoplayTile
                 key={item.id}
                 item={item}
                 index={idx}
                 activeFrame={(tick + (idx % 2)) % 2}
                 paused={effectivePaused}
-                onSelect={() => onSelectMedia(item, allReels)}
+                onSelect={() => onSelectMedia(allReels[idx % allReels.length], allReels)}
               />
-            ))}
-          </div>
-
-          {/* 3-column staggered vertical showcase (lightweight static offset instead of scroll JS thrash) */}
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {AUTOPLAY_WALL_3.map((item, idx) => (
-              <div
-                key={item.id}
-                className={idx === 1 ? "sm:translate-y-6" : ""}
-              >
-                <AutoplayTile
-                  item={item}
-                  index={idx + 5}
-                  activeFrame={(tick + (idx % 2)) % 2}
-                  paused={effectivePaused}
-                  onSelect={() => onSelectMedia(item, allReels)}
-                />
-              </div>
             ))}
           </div>
         </div>
