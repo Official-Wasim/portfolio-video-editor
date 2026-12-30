@@ -8,32 +8,6 @@ import { PROFILE } from "@/data/portfolio";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
 
 /**
- * 3 solid editorial glyphs matching the site's visual motif.
- */
-export function EditorialGlyphTrio({ className = "" }: { className?: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`flex items-center justify-center gap-3 text-[#141413] sm:gap-4 ${className}`}
-    >
-      <svg viewBox="0 0 36 36" fill="currentColor" className="h-6 w-6 sm:h-8 sm:w-8">
-        <path d="M18 0l2.8 11.2L30.7 5.3l-5.9 9.9L36 18l-11.2 2.8 5.9 9.9-9.9-5.9L18 36l-2.8-11.2-9.9 5.9 5.9-9.9L0 18l11.2-2.8-5.9-9.9 9.9 5.9L18 0z" />
-      </svg>
-      <svg viewBox="0 0 36 36" fill="#E61D24" className="h-6 w-6 sm:h-8 sm:w-8">
-        <path d="M18 1C19.8 11.2 24.8 16.2 35 18C24.8 19.8 19.8 24.8 18 35C16.2 24.8 11.2 19.8 1 18C11.2 16.2 16.2 11.2 18 1Z" />
-      </svg>
-      <svg viewBox="0 0 36 36" fill="currentColor" className="h-6 w-6 sm:h-8 sm:w-8">
-        <circle cx="18" cy="9.8" r="6.2" />
-        <circle cx="18" cy="26.2" r="6.2" />
-        <circle cx="9.8" cy="18" r="6.2" />
-        <circle cx="26.2" cy="18" r="6.2" />
-        <rect x="13" y="13" width="10" height="10" />
-      </svg>
-    </div>
-  );
-}
-
-/**
  * Clean editing-themed Hero with camera viewfinder brackets, ● REC metadata,
  * floating editing props (scissors, clapper, filmstrip, audio), and a mini timeline scrubber.
  */
@@ -211,9 +185,6 @@ export function HeroSection() {
             </motion.span>
           </div>
         </div>
-
-        {/* 3-glyph accent divider */}
-        <EditorialGlyphTrio className="mt-8 sm:mt-10" />
       </motion.div>
     </section>
   );
