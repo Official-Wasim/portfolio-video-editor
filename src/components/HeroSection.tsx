@@ -111,16 +111,16 @@ export function HeroSection() {
             </span>
           </h1>
 
-          {/* Crimson curved arrow + cursive signature */}
-          <div className="mt-1 flex items-start justify-center pl-[20%] sm:mt-2 sm:pl-[19%]">
+          {/* Crimson curved arrow + cursive signature pointing cleanly at the face */}
+          <div className="mt-2 flex items-start justify-center pl-[30%] sm:mt-3 sm:pl-[29%]">
             <svg
               viewBox="0 0 64 56"
               fill="none"
               aria-hidden="true"
-              className="-mt-1 mr-1.5 h-9 w-10 shrink-0 text-[#E61D24] sm:h-11 sm:w-12"
+              className="-mt-4 mr-1 h-10 w-11 shrink-0 text-[#E61D24] sm:-mt-5 sm:h-12 sm:w-14"
             >
               <motion.path
-                d="M58 50 C 24 48, 12 32, 16 6"
+                d="M58 50 C 28 46, 20 30, 32 6"
                 stroke="currentColor"
                 strokeWidth="2.3"
                 strokeLinecap="round"
@@ -129,7 +129,7 @@ export function HeroSection() {
                 transition={{ duration: 0.65, delay: 0.25, ease: EDITORIAL_EASE }}
               />
               <motion.path
-                d="M8 14 L16 5 L24 14"
+                d="M23 11 L32 5 L38 15"
                 stroke="currentColor"
                 strokeWidth="2.3"
                 strokeLinecap="round"
@@ -140,7 +140,7 @@ export function HeroSection() {
               />
             </svg>
 
-            <div className="mt-5 -rotate-2 sm:mt-6">
+            <div className="mt-3 -rotate-2 sm:mt-4">
               <span
                 style={{ fontFamily: "var(--font-script)" }}
                 className="block text-2xl font-bold leading-none text-[#141413] sm:text-4xl"
