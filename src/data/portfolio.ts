@@ -110,7 +110,6 @@ export const NAV_SECTIONS = [
   { id: "autoplay-wall", label: "Reels" },
   { id: "social-feed", label: "Socials" },
   { id: "clients", label: "Clients" },
-  { id: "color-craft", label: "Color" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];

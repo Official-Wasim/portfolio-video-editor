@@ -84,22 +84,23 @@ function CurvedInwardMarquee({ paused }: { paused: boolean }) {
 
   return (
     <svg
-      viewBox="0 0 1440 240"
+      viewBox="0 0 1440 260"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
       className="h-full w-full select-none"
     >
       <defs>
-        {/* Gentle concave arc: high on left & right, dipping inward behind the portrait */}
-        <path id="concave-banner-arc" d="M -180 46 Q 720 198 1620 46" />
+        {/* Dramatic concave panoramic arc: sweeps high at both edges, curves deeply inward across center */}
+        <path id="concave-banner-arc" d="M -220 12 Q 720 278 1660 12" />
       </defs>
 
       <text
         fill="#F7F7F3"
-        fontSize="94"
+        fontSize="126"
         fontWeight="900"
         fontStyle="italic"
-        letterSpacing="-2"
+        letterSpacing="-3"
+        dominantBaseline="middle"
         className="font-display uppercase"
       >
         <textPath href="#concave-banner-arc" startOffset="0%">

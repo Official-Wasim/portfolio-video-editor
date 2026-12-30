@@ -11,7 +11,6 @@ import { ShowreelSection } from "./ShowreelSection";
 import { AutoplayVideoWall } from "./AutoplayVideoWall";
 import { SocialReelsSection } from "./SocialReelsSection";
 import { ClientsSection } from "./ClientsSection";
-import { ColorAndTimelineSection } from "./ColorAndTimelineSection";
 import { AboutAndExperience } from "./AboutAndExperience";
 import { ContactFooterSection } from "./ContactFooterSection";
 import { MediaModal } from "./MediaModal";
@@ -52,7 +51,6 @@ export function PortfolioApp() {
         <AutoplayVideoWall onSelectMedia={handleSelectMedia} />
         <SocialReelsSection />
         <ClientsSection />
-        <ColorAndTimelineSection />
         <BehindTheScenesStrip />
         <ContactFooterSection />
       </main>

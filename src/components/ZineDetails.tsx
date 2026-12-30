@@ -118,9 +118,9 @@ export function BehindTheScenesStrip() {
   return (
     <section
       aria-label="Behind the scenes frames"
-      className="mx-auto w-full max-w-[1360px] px-6 py-16 sm:px-10 sm:py-20"
+      className="mx-auto w-full max-w-[1360px] px-6 pb-24 pt-6 sm:px-10 sm:pb-28 sm:pt-8"
     >
-      <div className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div className="mb-10 flex flex-col justify-between gap-3 border-t border-[#141413]/12 pt-14 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#E61D24]">
             Cutting Room Notes
