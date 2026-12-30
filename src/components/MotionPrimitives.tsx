@@ -10,7 +10,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { AsteriskMark, CrosshairMark, EditorMonogram } from "./Marks";
+import { AsteriskMark, CrosshairMark } from "./Marks";
 
 export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -55,36 +55,57 @@ export function CinemaPreloader({ onComplete }: { onComplete?: () => void }) {
           initial={{ opacity: 1 }}
           exit={{
             y: "-100%",
-            transition: { duration: 0.6, ease: EDITORIAL_EASE },
+            transition: { duration: 0.58, ease: EDITORIAL_EASE },
           }}
-          className="fixed inset-0 z-[120] flex flex-col justify-between bg-[#141413] p-6 text-[#F4F4F0] sm:p-10"
+          className="fixed inset-0 z-[120] flex flex-col justify-between bg-[#141413] p-6 text-[#F5F1EA] sm:p-10"
           aria-hidden="true"
         >
-          <div className="flex items-center justify-between text-xs font-medium text-white/65">
-            <span className="flex items-center gap-2">
-              <AsteriskMark className="h-3.5 w-3.5 spin-slow" color="#F4F4F0" />
-              Aryan Malik
+          {/* Top camera HUD */}
+          <div className="flex items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white/65">
+            <span className="inline-flex items-center gap-2 text-white">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#E61D24]" />
+              <span>REC · ARYAN MALIK</span>
             </span>
-            <span>Video Editor · 2026</span>
+            <span>24 FPS · 4K</span>
           </div>
 
-          <div className="flex flex-col items-center gap-5">
-            <div className="invert">
-              <EditorMonogram className="h-16 w-20 sm:h-20 sm:w-24" />
-            </div>
-            <div className="h-[2px] w-44 overflow-hidden bg-white/15">
-              <div
-                className="h-full bg-[#F4F4F0]"
-                style={{ width: `${progress}%` }}
+          {/* Center viewfinder counter + mini NLE timeline bar */}
+          <div className="relative mx-auto flex w-full max-w-md flex-col items-center px-8 py-10">
+            <span className="pointer-events-none absolute left-0 top-0 h-5 w-5 border-l-2 border-t-2 border-[#E61D24]" />
+            <span className="pointer-events-none absolute right-0 top-0 h-5 w-5 border-r-2 border-t-2 border-[#E61D24]" />
+            <span className="pointer-events-none absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-[#E61D24]" />
+            <span className="pointer-events-none absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-[#E61D24]" />
+
+            <span className="font-display text-6xl font-black tabular-nums tracking-[-0.05em] text-[#F5F1EA] sm:text-8xl">
+              {String(progress).padStart(2, "0")}
+              <span className="text-[#E61D24]">%</span>
+            </span>
+
+            {/* Live mini timeline filling smoothly with crimson razor playhead */}
+            <div className="relative mt-6 w-full rounded bg-white/10 p-1.5">
+              <div className="h-2 w-full overflow-hidden rounded-[2px] bg-white/10">
+                <div
+                  className="h-full bg-[#F5F1EA] transition-[width] duration-75"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+              <div className="mt-1 h-1 w-full overflow-hidden rounded-[2px] bg-white/10">
+                <div
+                  className="h-full bg-[#22C55E] transition-[width] duration-75"
+                  style={{ width: `${Math.min(100, progress * 1.04)}%` }}
+                />
+              </div>
+              <span
+                className="absolute bottom-0 top-0 w-[2px] bg-[#E61D24] shadow-[0_0_8px_rgba(230,29,36,0.9)]"
+                style={{ left: `${progress}%` }}
               />
             </div>
           </div>
 
-          <div className="flex items-end justify-between">
-            <span className="text-xs text-white/55">Loading portfolio</span>
-            <span className="font-display text-4xl font-bold tabular-nums tracking-tight sm:text-5xl">
-              {String(progress).padStart(2, "0")}%
-            </span>
+          {/* Bottom status */}
+          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">
+            <span>Loading cuts</span>
+            <span>00:00:{String(Math.round((progress / 100) * 24)).padStart(2, "0")}</span>
           </div>
         </motion.div>
       )}
