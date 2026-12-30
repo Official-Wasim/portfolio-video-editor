@@ -3,11 +3,9 @@
 import React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Play } from "lucide-react";
+import { Clapperboard, Film, Scissors, Volume2 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
-import { SelectionBox } from "./ZineElements";
-import { InkStamp } from "./ZineDetails";
 
 /**
  * 3 solid editorial glyphs matching the site's visual motif.
@@ -36,11 +34,8 @@ export function EditorialGlyphTrio({ className = "" }: { className?: string }) {
 }
 
 /**
- * Distinct editorial Hero variation:
- * - Selection-box availability eyebrow + crimson EDITION '26 stamp
- * - PORTF [red-accented avatar] LIO wordmark
- * - Red curved arrow + handwritten signature + short descriptor
- * - Quick Watch Showreel / See Reels CTA strip + 3-glyph accent
+ * Clean editing-themed Hero with camera viewfinder brackets, ● REC metadata,
+ * floating editing props (scissors, clapper, filmstrip, audio), and a mini timeline scrubber.
  */
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
@@ -63,32 +58,66 @@ export function HeroSection() {
         transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
         className="mx-auto flex w-full max-w-[1220px] flex-col items-center"
       >
-        <div className="relative flex w-full flex-col items-center">
-          {/* Top variation row: SelectionBox status + tilted Edition stamp */}
-          <div className="mb-4 flex w-full max-w-[1100px] items-center justify-between gap-4 px-1 sm:mb-6">
-            <SelectionBox className="bg-white/90 text-[10px] font-bold uppercase tracking-[0.08em] text-[#141413] sm:text-xs">
-              <span className="mr-2 inline-block h-2 w-2 rounded-full bg-[#E61D24]" />
-              <span>Short-Form &amp; Brand Video Editor</span>
-            </SelectionBox>
+        {/* Viewfinder-framed Hero centerpiece */}
+        <div className="relative flex w-full max-w-[1140px] flex-col items-center px-4 py-8 sm:px-10 sm:py-12">
+          {/* Camera monitor corner brackets */}
+          <span aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-5 w-5 border-l-2 border-t-2 border-[#141413]/45 sm:h-7 sm:w-7" />
+          <span aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-5 w-5 border-r-2 border-t-2 border-[#141413]/45 sm:h-7 sm:w-7" />
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-[#141413]/45 sm:h-7 sm:w-7" />
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-[#141413]/45 sm:h-7 sm:w-7" />
 
-            <InkStamp label="Cut · 2026" rotate={-5} className="bg-white/70 sm:text-xs" />
+          {/* Floating minimal editing icons */}
+          <motion.div
+            aria-hidden="true"
+            animate={prefersReduced ? undefined : { y: [0, -6, 0], rotate: [-12, -8, -12] }}
+            transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+            className="pointer-events-none absolute -left-3 top-1/2 hidden -translate-y-1/2 rounded-xl border border-[#141413]/15 bg-white/90 p-2.5 text-[#141413] shadow-sm md:block"
+          >
+            <Scissors className="h-5 w-5" />
+          </motion.div>
+
+          <motion.div
+            aria-hidden="true"
+            animate={prefersReduced ? undefined : { y: [0, 6, 0], rotate: [10, 6, 10] }}
+            transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+            className="pointer-events-none absolute -right-3 top-1/2 hidden -translate-y-1/2 rounded-xl border border-[#141413]/15 bg-white/90 p-2.5 text-[#141413] shadow-sm md:block"
+          >
+            <Clapperboard className="h-5 w-5" />
+          </motion.div>
+
+          {/* Subtle camera HUD readout row */}
+          <div className="mb-4 flex w-full max-w-[1040px] items-center justify-between px-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5C5954] sm:mb-6 sm:text-xs">
+            <span className="inline-flex items-center gap-2 text-[#141413]">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#E61D24]" />
+              <span>REC · 00:00:24:00</span>
+            </span>
+            <span className="inline-flex items-center gap-3">
+              <span className="hidden items-center gap-1 sm:inline-flex">
+                <Film className="h-3.5 w-3.5" />
+                4K
+              </span>
+              <span>24 FPS</span>
+              <span className="hidden items-center gap-1 sm:inline-flex">
+                <Volume2 className="h-3.5 w-3.5" />
+                -14 LUFS
+              </span>
+            </span>
           </div>
 
-          {/* Centerpiece: PORTF [B&W Illustrated Face w/ subtle red badge backdrop] LIO */}
+          {/* Centerpiece: PORTF [B&W Illustrated Face w/ crimson disc] LIO */}
           <h1
             aria-label={`Portfolio 2026 — ${PROFILE.fullName}`}
-            className="flex w-full max-w-[1120px] items-center justify-center font-display font-black uppercase leading-[0.82] tracking-[-0.045em] text-[#141413]"
+            className="flex w-full max-w-[1080px] items-center justify-center font-display font-black uppercase leading-[0.82] tracking-[-0.045em] text-[#141413]"
           >
-            <span className="select-none text-[clamp(3.1rem,11.6vw,10rem)]">
+            <span className="select-none text-[clamp(3rem,11.2vw,9.8rem)]">
               PORTF
             </span>
 
             <motion.span
               whileHover={prefersReduced ? undefined : { rotate: [-2, 4, -2, 0], scale: 1.06 }}
               transition={{ duration: 0.45 }}
-              className="relative -mx-[0.01em] -my-[0.2em] inline-flex h-[clamp(5.2rem,15.5vw,13rem)] w-[clamp(3.7rem,11vw,9.2rem)] shrink-0 items-center justify-center"
+              className="relative -mx-[0.01em] -my-[0.2em] inline-flex h-[clamp(5rem,15vw,12.8rem)] w-[clamp(3.6rem,10.8vw,9rem)] shrink-0 items-center justify-center"
             >
-              {/* Soft tilted crimson backing disc tying into the banner below */}
               <span
                 aria-hidden="true"
                 className="h-[74%] w-[94%] -rotate-6 rounded-full bg-[#E61D24]/90"
@@ -103,12 +132,12 @@ export function HeroSection() {
               />
             </motion.span>
 
-            <span className="select-none text-[clamp(3.1rem,11.6vw,10rem)]">
+            <span className="select-none text-[clamp(3rem,11.2vw,9.8rem)]">
               LIO
             </span>
           </h1>
 
-          {/* Crimson curved arrow + cursive signature + tagline */}
+          {/* Crimson curved arrow + cursive signature */}
           <div className="mt-1 flex items-start justify-center pl-[20%] sm:mt-2 sm:pl-[19%]">
             <svg
               viewBox="0 0 64 56"
@@ -145,39 +174,46 @@ export function HeroSection() {
                 {PROFILE.fullName}
               </span>
               <span className="mt-1 block text-[11px] font-medium tracking-[0.02em] text-[#5C5954]">
-                cuts that keep people watching
+                video editor · cuts &amp; stories
               </span>
             </div>
           </div>
+
+          {/* Decorative mini NLE timeline bar with sweeping red playhead */}
+          <div
+            aria-hidden="true"
+            className="relative mt-9 w-full max-w-[520px] rounded-md border border-[#141413]/15 bg-[#141413]/95 p-2 shadow-sm sm:mt-11"
+          >
+            <div className="flex flex-col gap-1">
+              {/* Video track */}
+              <div className="flex h-2.5 gap-1">
+                <span className="w-[24%] rounded-[2px] bg-white/85" />
+                <span className="w-[18%] rounded-[2px] bg-[#E61D24]" />
+                <span className="w-[34%] rounded-[2px] bg-white/60" />
+                <span className="flex-1 rounded-[2px] bg-white/35" />
+              </div>
+              {/* Audio track */}
+              <div className="flex h-1.5 gap-1">
+                <span className="w-[45%] rounded-[2px] bg-[#22C55E]/80" />
+                <span className="w-[22%] rounded-[2px] bg-[#22C55E]/50" />
+                <span className="flex-1 rounded-[2px] bg-[#22C55E]/70" />
+              </div>
+            </div>
+
+            {/* Animated red razor playhead */}
+            <motion.span
+              animate={prefersReduced ? undefined : { left: ["6%", "92%", "6%"] }}
+              transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
+              className="absolute bottom-0 top-0 w-[2px] bg-[#E61D24] shadow-[0_0_8px_rgba(230,29,36,0.9)]"
+              style={{ left: "34%" }}
+            >
+              <span className="absolute -left-[4px] -top-[3px] h-2 w-2 rotate-45 bg-[#E61D24]" />
+            </motion.span>
+          </div>
         </div>
 
-        {/* Clean quick action pills */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-10">
-          <button
-            type="button"
-            onClick={() =>
-              document.getElementById("showreel")?.scrollIntoView({ behavior: "smooth" })
-            }
-            className="inline-flex items-center gap-2 rounded-full bg-[#141413] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-[#F5F1EA] transition-all hover:scale-[1.03] hover:bg-[#E61D24]"
-          >
-            <Play className="h-3.5 w-3.5 fill-current" />
-            <span>Watch Showreel</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              document.getElementById("autoplay-wall")?.scrollIntoView({ behavior: "smooth" })
-            }
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#141413]/20 bg-white/80 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-[#141413] transition-colors hover:border-[#141413]"
-          >
-            <span>Explore Reels</span>
-            <ArrowDown className="h-3.5 w-3.5" />
-          </button>
-        </div>
-
-        {/* 3-glyph accent divider (middle sparkle in crimson) */}
-        <EditorialGlyphTrio className="mt-10 sm:mt-12" />
+        {/* 3-glyph accent divider */}
+        <EditorialGlyphTrio className="mt-8 sm:mt-10" />
       </motion.div>
     </section>
   );
