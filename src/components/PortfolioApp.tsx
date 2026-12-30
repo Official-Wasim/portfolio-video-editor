@@ -12,7 +12,8 @@ import { AutoplayVideoWall } from "./AutoplayVideoWall";
 import { SocialReelsSection } from "./SocialReelsSection";
 import { ClientsSection } from "./ClientsSection";
 import { AboutAndExperience } from "./AboutAndExperience";
-import { ContactFooterSection } from "./ContactFooterSection";
+import { ContactSection } from "./ContactSection";
+import { FooterSection } from "./FooterSection";
 import { MediaModal } from "./MediaModal";
 import { WhatsAppFab } from "./WhatsAppFab";
 import { CreatorCutoutBand } from "./ZineElements";
@@ -52,7 +53,8 @@ export function PortfolioApp() {
         <SocialReelsSection />
         <ClientsSection />
         <BehindTheScenesStrip />
-        <ContactFooterSection />
+        <ContactSection />
+        <FooterSection />
       </main>
 
       <MediaModal

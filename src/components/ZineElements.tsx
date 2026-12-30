@@ -78,90 +78,45 @@ export function SelectionBox({
  * Concave inward-curved panoramic white text ribbon (sits higher at left/right edges,
  * dips gently down behind the portrait like a subtle 3D cylinder wrap).
  */
-/**
- * 3D concave panoramic marquee (curves forward on right & left edges and recedes
- * into the backside behind the portrait, scrolling right -> middle -> left).
- */
 function CurvedInwardMarquee({ paused }: { paused: boolean }) {
-  const items = [
-    "VIDEO EDITOR",
-    "COLORIST",
-    "STORYTELLER",
-    "VIDEO EDITOR",
-    "COLORIST",
-    "STORYTELLER",
-  ];
-
-  const track = (
-    <div
-      className="marquee-track items-center gap-10 sm:gap-14"
-      data-paused={paused ? "true" : "false"}
-    >
-      {items.map((word, idx) => (
-        <span
-          key={`${word}-${idx}`}
-          className="flex shrink-0 items-center gap-10 sm:gap-14"
-        >
-          <span className="whitespace-nowrap font-display text-[clamp(4.2rem,9.5vw,8.6rem)] font-black italic uppercase leading-none tracking-[-0.04em] text-[#F7F7F3]">
-            {word}
-          </span>
-          <span className="inline-flex shrink-0 items-center gap-3 text-[#F7F7F3]" aria-hidden="true">
-            <svg viewBox="0 0 36 36" fill="currentColor" className="h-9 w-9 sm:h-12 sm:w-12">
-              <path d="M18 0l2.8 11.2L30.7 5.3l-5.9 9.9L36 18l-11.2 2.8 5.9 9.9-9.9-5.9L18 36l-2.8-11.2-9.9 5.9 5.9-9.9L0 18l11.2-2.8-5.9-9.9 9.9 5.9L18 0z" />
-            </svg>
-            <svg viewBox="0 0 36 36" fill="currentColor" className="h-9 w-9 sm:h-12 sm:w-12">
-              <path d="M18 1C19.8 11.2 24.8 16.2 35 18C24.8 19.8 19.8 24.8 18 35C16.2 24.8 11.2 19.8 1 18C11.2 16.2 16.2 11.2 18 1Z" />
-            </svg>
-            <svg viewBox="0 0 36 36" fill="currentColor" className="h-9 w-9 sm:h-12 sm:w-12">
-              <circle cx="18" cy="9.8" r="6.2" />
-              <circle cx="18" cy="26.2" r="6.2" />
-              <circle cx="9.8" cy="18" r="6.2" />
-              <circle cx="26.2" cy="18" r="6.2" />
-              <rect x="13" y="13" width="10" height="10" />
-            </svg>
-          </span>
-        </span>
-      ))}
-    </div>
-  );
+  const repeated =
+    "VIDEO EDITOR  ✸ ✦ ♣  COLORIST  ✸ ✦ ♣  STORYTELLER  ✸ ✦ ♣  VIDEO EDITOR  ✸ ✦ ♣  COLORIST  ✸ ✦ ♣  STORYTELLER  ✸ ✦ ♣  ";
 
   return (
-    <div
+    <svg
+      viewBox="0 0 1440 260"
+      preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
-      className="relative flex h-full w-full items-center overflow-hidden"
+      className="h-full w-full select-none"
     >
-      {/* Left wing: perspective directly on parent so Chromium preserves true 3D depth! */}
-      <div
-        className="relative flex h-full w-1/2 items-center"
-        style={{ perspective: "320px", perspectiveOrigin: "right center" }}
-      >
-        <div
-          className="flex h-full w-[200%] items-center"
-          style={{
-            transform: "translateZ(-60px) rotateY(28deg) scale(1.02)",
-            transformOrigin: "right center",
-          }}
-        >
-          {track}
-        </div>
-      </div>
+      <defs>
+        {/* Dramatic concave panoramic arc: sweeps high at both edges, curves deeply inward across center */}
+        <path id="concave-banner-arc" d="M -220 12 Q 720 278 1660 12" />
+      </defs>
 
-      {/* Right wing: mirrors inward toward center backside */}
-      <div
-        className="relative flex h-full w-1/2 items-center"
-        style={{ perspective: "320px", perspectiveOrigin: "left center" }}
+      <text
+        fill="#F7F7F3"
+        fontSize="126"
+        fontWeight="900"
+        fontStyle="italic"
+        letterSpacing="-3"
+        dominantBaseline="middle"
+        className="font-display uppercase"
       >
-        <div
-          className="flex h-full w-[200%] -translate-x-1/2 items-center"
-          style={{
-            transform: "translateZ(-60px) rotateY(-28deg) scale(1.02)",
-            transformOrigin: "left center",
-          }}
-        >
-          {track}
-        </div>
-      </div>
-    </div>
+        <textPath href="#concave-banner-arc" startOffset="0%">
+          {repeated}
+          {!paused && (
+            <animate
+              attributeName="startOffset"
+              from="0%"
+              to="-50%"
+              dur="22s"
+              repeatCount="indefinite"
+            />
+          )}
+        </textPath>
+      </text>
+    </svg>
   );
 }
 
