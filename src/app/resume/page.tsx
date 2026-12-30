@@ -111,13 +111,10 @@ export default function ResumePage() {
 
           <section>
             <h2 className="text-xs font-bold uppercase tracking-[0.08em] text-[#706D67]">
-              Software &amp; Education
+              Software
             </h2>
             <p className="mt-2.5 text-sm text-[#2D2B28]">
               Premiere Pro, After Effects, DaVinci Resolve, Photoshop, Blender, Audition
-            </p>
-            <p className="mt-4 text-sm font-semibold text-[#141413]">
-              {PROFILE.education}
             </p>
           </section>
         </div>

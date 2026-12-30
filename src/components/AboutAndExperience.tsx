@@ -102,18 +102,6 @@ export function AboutAndExperience() {
             </p>
           </div>
 
-          <div className="mt-10">
-            <h3 className="font-display text-[clamp(1.6rem,2.6vw,2.2rem)] font-black uppercase leading-none tracking-[-0.03em] text-[#141413]">
-              EDUCATION
-            </h3>
-            <p className="mt-3 text-sm font-bold text-[#141413] sm:text-[15px]">
-              Diploma in Film Editing &amp; Post-Production
-            </p>
-            <p className="mt-1 text-xs text-[#4A4844] sm:text-sm">
-              Whistling Woods International | 2020 – 2022
-            </p>
-          </div>
-
           {/* Subtle compact Resume & Email controls */}
           <div className="mt-7 flex flex-wrap items-center gap-2.5">
             <a
