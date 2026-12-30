@@ -40,23 +40,23 @@ export function HeroSection() {
           <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-[#141413]/45 sm:h-7 sm:w-7" />
           <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-[#141413]/45 sm:h-7 sm:w-7" />
 
-          {/* Floating minimal editing icons */}
+          {/* Floating minimal transparent editing icons */}
           <motion.div
             aria-hidden="true"
             animate={prefersReduced ? undefined : { y: [0, -6, 0], rotate: [-12, -8, -12] }}
             transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute -left-3 top-1/2 hidden -translate-y-1/2 rounded-xl border border-[#141413]/15 bg-white/90 p-2.5 text-[#141413] shadow-sm md:block"
+            className="pointer-events-none absolute -left-3 top-1/2 hidden -translate-y-1/2 text-[#141413]/75 md:block"
           >
-            <Scissors className="h-5 w-5" />
+            <Scissors className="h-6 w-6" />
           </motion.div>
 
           <motion.div
             aria-hidden="true"
             animate={prefersReduced ? undefined : { y: [0, 6, 0], rotate: [10, 6, 10] }}
             transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-            className="pointer-events-none absolute -right-3 top-1/2 hidden -translate-y-1/2 rounded-xl border border-[#141413]/15 bg-white/90 p-2.5 text-[#141413] shadow-sm md:block"
+            className="pointer-events-none absolute -right-3 top-1/2 hidden -translate-y-1/2 text-[#141413]/75 md:block"
           >
-            <Clapperboard className="h-5 w-5" />
+            <Clapperboard className="h-6 w-6" />
           </motion.div>
 
           {/* Subtle camera HUD readout row */}
