@@ -25,10 +25,7 @@ function AutoplayTile({
   onSelect: () => void;
 }) {
   const frames = item.previewFrames?.length ? item.previewFrames : [item.image];
-  const captions = item.captionBeats ?? [];
   const frameIdx = activeFrame % frames.length;
-  const caption = captions.length ? captions[frameIdx % captions.length] : null;
-  const cycleSec = 3.2 + (index % 3) * 0.6;
   const motionClass = index % 2 === 0 ? "reel-motion-a" : "reel-motion-b";
 
   return (
@@ -73,30 +70,11 @@ function AutoplayTile({
           </div>
         )}
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15" />
-
         {/* Simple play icon on hover */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#141413]">
             <Play className="ml-0.5 h-4 w-4 fill-current" />
           </span>
-        </div>
-
-        {/* Pure GPU CSS progress loop bar (zero JS setInterval re-renders!) */}
-        <div className="absolute inset-x-3 bottom-3">
-          {caption && (
-            <p className="font-display text-base font-bold leading-tight text-white drop-shadow sm:text-lg">
-              {caption}
-            </p>
-          )}
-          <div className="mt-2 h-[2px] w-full overflow-hidden rounded-full bg-white/25">
-            <div
-              className={`reel-progress-bar h-full w-full origin-left bg-white ${
-                paused ? "reel-paused" : ""
-              }`}
-              style={{ animationDuration: `${cycleSec}s` }}
-            />
-          </div>
         </div>
       </div>
     </button>
