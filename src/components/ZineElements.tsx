@@ -129,30 +129,33 @@ function CurvedInwardMarquee({ paused }: { paused: boolean }) {
     <div
       aria-hidden="true"
       className="relative flex h-full w-full items-center overflow-hidden"
-      style={{ perspective: "620px" }}
     >
-      {/* Subtle 3D concave room: left plane tilts forward at left edge & recedes to center;
-          right plane tilts forward at right edge & recedes to center behind the portrait */}
-      <div className="relative flex h-full w-1/2 items-center overflow-hidden">
+      {/* Left wing: perspective directly on parent so Chromium preserves true 3D depth! */}
+      <div
+        className="relative flex h-full w-1/2 items-center"
+        style={{ perspective: "320px", perspectiveOrigin: "right center" }}
+      >
         <div
           className="flex h-full w-[200%] items-center"
           style={{
-            transform: "rotateY(24deg) scale(1.06)",
+            transform: "translateZ(-60px) rotateY(28deg) scale(1.02)",
             transformOrigin: "right center",
-            transformStyle: "preserve-3d",
           }}
         >
           {track}
         </div>
       </div>
 
-      <div className="relative flex h-full w-1/2 items-center overflow-hidden">
+      {/* Right wing: mirrors inward toward center backside */}
+      <div
+        className="relative flex h-full w-1/2 items-center"
+        style={{ perspective: "320px", perspectiveOrigin: "left center" }}
+      >
         <div
           className="flex h-full w-[200%] -translate-x-1/2 items-center"
           style={{
-            transform: "rotateY(-24deg) scale(1.06)",
+            transform: "translateZ(-60px) rotateY(-28deg) scale(1.02)",
             transformOrigin: "left center",
-            transformStyle: "preserve-3d",
           }}
         >
           {track}
