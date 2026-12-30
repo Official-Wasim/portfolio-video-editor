@@ -124,8 +124,8 @@ export function CreatorCutoutBand() {
       {/* Top organic torn paper edge (z-0 so portrait in dark container cleanly rises ABOVE it!) */}
       <TornPaperEdge src="/assets/torn-top-1.png" className="z-0 -mb-[2px]" />
 
-      {/* Dark crumpled full-bleed center band */}
-      <div className="bg-crumpled-dark relative z-20 flex h-[300px] w-full items-end justify-center overflow-visible sm:h-[360px] md:h-[400px]">
+      {/* Dark crumpled full-bleed center band — shorter height so head overflows cleanly into the upper section! */}
+      <div className="bg-crumpled-dark relative z-20 flex h-[210px] w-full items-end justify-center overflow-visible sm:h-[250px] md:h-[275px]">
         {/* Continuous italic white marquee ribbon with 3-glyph separators */}
         <div
           aria-hidden="true"
@@ -140,7 +140,7 @@ export function CreatorCutoutBand() {
                 key={`${word}-${i}`}
                 className="flex shrink-0 items-center gap-8 sm:gap-12"
               >
-                <span className="whitespace-nowrap font-display text-[clamp(4.4rem,10.5vw,9.2rem)] font-black italic uppercase leading-none tracking-[-0.04em] text-[#F7F7F3]">
+                <span className="whitespace-nowrap font-display text-[clamp(3.8rem,9vw,7.8rem)] font-black italic uppercase leading-none tracking-[-0.04em] text-[#F7F7F3]">
                   {word}
                 </span>
                 <WhiteGlyphTrio />
@@ -149,13 +149,13 @@ export function CreatorCutoutBand() {
           </div>
         </div>
 
-        {/* Red-halo portrait cutout rising clearly ABOVE the top tear & tucked BEHIND the bottom tear! */}
+        {/* Red-halo portrait cutout rising dramatically ABOVE the top tear & tucked BEHIND the bottom tear! */}
         <motion.div
           initial={prefersReduced ? false : { y: 18, opacity: 0.9 }}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55 }}
-          className="relative z-20 -mt-36 w-[300px] sm:-mt-44 sm:w-[410px] md:-mt-52 md:w-[470px]"
+          className="relative z-20 -mt-36 w-[290px] sm:-mt-44 sm:w-[390px] md:-mt-52 md:w-[445px]"
         >
           <Image
             src="/assets/portrait-red-cutout.png"
@@ -168,11 +168,29 @@ export function CreatorCutoutBand() {
         </motion.div>
       </div>
 
-      {/* Bottom warm cream ripped-paper edge overlapping IN FRONT of the bottom shoulders */}
-      <TornPaperEdge
-        src="/assets/torn-bottom-cover.png"
-        className="z-30 -mt-12 sm:-mt-16 md:-mt-20"
-      />
+      {/* Bottom torn-paper cover using live .bg-graph-paper + alpha mask so dots & grid blend 100% seamlessly! */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative z-30 -mt-14 h-16 w-full sm:-mt-[76px] sm:h-[82px] md:-mt-[88px] md:h-[94px]"
+      >
+        <div
+          className="bg-graph-paper absolute inset-0"
+          style={{
+            WebkitMaskImage: 'url("/assets/torn-bottom-mask.png")',
+            maskImage: 'url("/assets/torn-bottom-mask.png")',
+            WebkitMaskSize: "100% 100%",
+            maskSize: "100% 100%",
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+          }}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/torn-bottom-lip.png"
+          alt=""
+          className="relative z-10 block h-full w-full select-none object-fill"
+        />
+      </div>
     </section>
   );
 }
