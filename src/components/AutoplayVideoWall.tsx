@@ -99,17 +99,6 @@ function AutoplayTile({
           </div>
         </div>
       </div>
-
-      {/* Clean caption outside the frame */}
-      <div className="mt-2.5 flex items-baseline justify-between gap-2 px-0.5">
-        <span className="truncate text-sm font-medium text-[#F4F4F0]">
-          {item.title}
-        </span>
-        <span className="shrink-0 text-xs text-white/50">{item.duration}</span>
-      </div>
-      <p className="px-0.5 text-xs text-white/50">
-        {item.client} · {item.metrics}
-      </p>
     </button>
   );
 }
