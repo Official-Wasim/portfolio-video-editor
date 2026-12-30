@@ -109,7 +109,7 @@ export function CreatorCutoutBand() {
     <section
       ref={ref}
       aria-label="Portfolio 2026 featured banner"
-      className="relative z-10 -mt-8 w-full overflow-x-clip bg-transparent sm:-mt-12"
+      className="relative z-10 w-full overflow-x-clip bg-transparent"
     >
       {/* Top organic torn paper edge */}
       <TornPaperEdge src="/assets/torn-top-1.png" className="-mb-[2px]" />
@@ -122,17 +122,17 @@ export function CreatorCutoutBand() {
         >
           <motion.div
             style={{ x: marqueeX }}
-            className="flex min-w-max -rotate-2 items-center gap-[clamp(14rem,28vw,28rem)] whitespace-nowrap font-display text-[clamp(4.8rem,13vw,11.5rem)] font-black uppercase leading-none tracking-[-0.04em] text-[#F7F7F3]"
+            className="flex min-w-max -rotate-2 items-center gap-[clamp(11rem,23vw,23rem)] whitespace-nowrap font-display text-[clamp(4.4rem,12vw,10.5rem)] font-black uppercase leading-none tracking-[-0.04em] text-[#F7F7F3]"
           >
             <span>FOLIO</span>
             <span>2026</span>
           </motion.div>
         </div>
 
-        {/* Red-halo portrait cutout peeking up across the top ripped paper edge */}
+        {/* Red-halo portrait cutout peeking dramatically up past the top ripped paper edge */}
         <motion.div
           style={{ y: portraitY }}
-          className="relative z-30 -mb-2 -mt-28 w-[300px] sm:-mb-3 sm:-mt-40 sm:w-[410px] md:w-[460px]"
+          className="relative z-30 -mb-2 -mt-36 w-[300px] sm:-mb-3 sm:-mt-48 sm:w-[410px] md:-mt-56 md:w-[460px]"
         >
           <Image
             src="/assets/portrait-red-cutout.png"

@@ -40,7 +40,7 @@ export function AboutAndExperience() {
   return (
     <section
       id="about"
-      className="relative z-20 mx-auto w-full max-w-[1360px] scroll-mt-20 px-6 pb-8 pt-6 sm:px-10 sm:pb-12 sm:pt-10"
+      className="relative z-20 mx-auto w-full max-w-[1360px] scroll-mt-20 px-6 pb-16 pt-6 sm:px-10 sm:pb-20 sm:pt-10"
     >
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
         {/* LEFT COLUMN: Standing cutout photo inside full 8-handle red transform bounding box */}

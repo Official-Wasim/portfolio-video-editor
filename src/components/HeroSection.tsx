@@ -103,7 +103,7 @@ export function HeroSection() {
           </h1>
 
           {/* Hand-drawn curved arrow + cursive signature beneath the head */}
-          <div className="mt-1 flex items-start justify-center pl-[14%] sm:mt-2 sm:pl-[12%]">
+          <div className="mt-1 flex items-start justify-center pl-[22%] sm:mt-2 sm:pl-[21%]">
             <svg
               viewBox="0 0 64 56"
               fill="none"
