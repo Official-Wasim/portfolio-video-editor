@@ -67,13 +67,13 @@ export const PROFILE = {
   firstName: "Aryan",
   lastName: "Malik",
   fullName: "Aryan Malik",
-  roleLine: "Video Editor & Colorist",
+  roleLine: "Video Editor & Storyteller",
   tagline:
     "I cut commercials, YouTube videos, and short reels for brands and creators.",
   bioPrimary:
     "Hi, I'm Aryan. I've spent the last four years editing video in Premiere Pro, After Effects, and DaVinci Resolve.",
   bioSecondary:
-    "I like keeping edits clean and well paced. Good rhythm, clear audio, natural color, and cutting anything that slows the story down.",
+    "I like keeping edits clean and well paced. Good rhythm, clear audio, tight cuts, and cutting anything that slows the story down.",
   portrait: "/assets/portrait-editor.jpg",
   education: "Whistling Woods International, Post-Production",
   location: "Mumbai, India (working remotely worldwide)",
@@ -92,7 +92,7 @@ export const PROFILE = {
     "YouTube Videos & Docs",
     "Instagram & YouTube Shorts",
     "Title & Motion Edits",
-    "Color Grading",
+    "Speed Ramps & Transitions",
     "Sound Design & Mixing",
   ],
   socials: [
@@ -127,12 +127,12 @@ export const EXPERIENCE = [
     period: "2026 – Present",
     role: "Independent",
     summary:
-      "Working directly with small teams, agencies, and YouTube creators on launch videos, weekly reels, and color grading.",
+      "Working directly with small teams, agencies, and YouTube creators on launch videos, weekly reels, and YouTube edits.",
   },
   {
     company: "Kinetik Originals",
     period: "2024 – 2025",
-    role: "Lead Editor & Colorist",
+    role: "Lead Video Editor",
     summary:
       "Edited mini documentaries, live music sessions, and digital ads from rough assembly to sound mix and final export.",
   },
@@ -170,7 +170,7 @@ export const SHOWREEL_ITEM: MediaItem = {
   ],
   metrics: "4K · 24 fps · Stereo Mix",
   tools: ["Premiere Pro", "After Effects", "DaVinci Resolve"],
-  role: "Editing, Titles, Sound & Color",
+  role: "Editing, Pacing, Titles & Sound",
   year: "2026",
   turnaround: "Archive",
   description:
@@ -196,7 +196,7 @@ export const LONG_FORM_FILMS: MediaItem[] = [
     image: "/assets/longform-doc.jpg",
     metrics: "1.4M views",
     tools: ["Premiere Pro", "DaVinci Resolve"],
-    role: "Editor & Colorist",
+    role: "Lead Video Editor",
     year: "2025",
     turnaround: "6 days",
     description:
@@ -213,7 +213,7 @@ export const LONG_FORM_FILMS: MediaItem[] = [
     image: "/assets/longform-auto.jpg",
     metrics: "4.1M views",
     tools: ["Premiere Pro", "After Effects", "DaVinci Resolve"],
-    role: "Editor & Grade",
+    role: "Editor & VFX Cleanup",
     year: "2025",
     turnaround: "4 days",
     description:
@@ -290,11 +290,11 @@ export const AUTOPLAY_WALL_5: MediaItem[] = [
     captionBeats: ["Cold-pressed oil.", "Out now."],
     metrics: "4.2× ROAS",
     tools: ["After Effects", "DaVinci Resolve"],
-    role: "Edit & Color",
+    role: "Video Editor",
     year: "2026",
     turnaround: "2 days",
     description:
-      "Warm tones, smooth product shots, and light sound cues built for Instagram ads.",
+      "Smooth product cuts, clean pacing, and crisp sound cues built for Instagram ads.",
   },
   {
     id: "aw-4",
@@ -350,11 +350,11 @@ export const AUTOPLAY_WALL_3: MediaItem[] = [
     captionBeats: ["Three streets.", "One smooth move."],
     metrics: "1.6M views",
     tools: ["DaVinci Resolve", "Premiere Pro"],
-    role: "Edit & Color",
+    role: "Video Editor",
     year: "2026",
     turnaround: "Personal",
     description:
-      "Matched camera whip directions and lighting tones across three separate nights so the cuts disappear.",
+      "Matched camera whip directions and movement across three separate nights so the cuts disappear.",
   },
   {
     id: "aw3-2",
@@ -392,7 +392,7 @@ export const AUTOPLAY_WALL_3: MediaItem[] = [
     year: "2026",
     turnaround: "Overnight",
     description:
-      "Cut and graded the same night after the show so it went live the next morning.",
+      "Edited and exported the same night after the show so it went live the next morning.",
   },
 ];
 
@@ -475,7 +475,7 @@ export const CLIENTS: ClientBrand[] = [
     handle: "@atelierworkshop",
     profileUrl: "https://youtube.com",
     industry: "Documentary",
-    deliverables: "Mini docs, color grading",
+    deliverables: "Mini docs, YouTube edits",
     result: "68% avg. watch time",
     years: "2024–2025",
     logoStyle: "serif",
@@ -567,7 +567,7 @@ export const SOCIAL_REELS: SocialReel[] = [
     postUrl: "https://facebook.com",
     image: "/assets/longform-auto.jpg",
     previewFrames: ["/assets/longform-auto.jpg", "/assets/showreel-hero.jpg"],
-    caption: "Quick look behind the night tunnel car edit, sound layers, and final color grade.",
+    caption: "Quick look behind the night tunnel car edit, speed ramps, and sound layers.",
     views: "1.9M",
     likes: "64K",
     comments: "732",
@@ -583,7 +583,7 @@ export const SOCIAL_REELS: SocialReel[] = [
     postUrl: "https://instagram.com",
     image: "/assets/grade-street.jpg",
     previewFrames: ["/assets/grade-street.jpg", "/assets/showreel-hero.jpg"],
-    caption: "Before and after color grade on a rainy night street shoot.",
+    caption: "Seamless night street transition cut built around camera whip direction.",
     views: "1.6M",
     likes: "89K",
     comments: "910",
@@ -621,74 +621,5 @@ export const SOCIAL_REELS: SocialReel[] = [
     comments: "412",
     duration: "0:22",
     postedAgo: "1w ago",
-  },
-];
-
-export const COLOR_GRADE_SCENES = [
-  {
-    id: "alley",
-    label: "Rainy Street",
-    camera: "ARRI LogC4 to Film Print",
-    image: "/assets/grade-street.jpg",
-    notes: "Cool shadows and clean neon highlights without clipping.",
-  },
-  {
-    id: "avenue",
-    label: "Evening Traffic",
-    camera: "Sony S-Log3 to Balanced Grade",
-    image: "/assets/showreel-hero.jpg",
-    notes: "Warm headlights separated against wet twilight asphalt.",
-  },
-  {
-    id: "loft",
-    label: "Workshop Doc",
-    camera: "RED IPP2 to Natural Warm",
-    image: "/assets/longform-doc.jpg",
-    notes: "Soft window light preserved with warm wood midtones.",
-  },
-];
-
-export const TIMELINE_TRACKS = [
-  {
-    id: "v3",
-    label: "Color & Look",
-    color: "#7C3AED",
-    clips: [
-      { start: 0, width: 28, name: "Soft Grain", note: "Light film texture to smooth out sharp digital edges." },
-      { start: 30, width: 42, name: "Main Grade", note: "Balanced shadows, natural skin, clean highlights." },
-      { start: 74, width: 24, name: "Flash Cut", note: "Quick 2-frame transition joining the final shot." },
-    ],
-  },
-  {
-    id: "v2",
-    label: "Titles",
-    color: "#2563EB",
-    clips: [
-      { start: 6, width: 22, name: "Opening Title", note: "Simple masked text timed with the first beat." },
-      { start: 36, width: 20, name: "Caption Line", note: "Easy to read on muted mobile screens." },
-      { start: 64, width: 28, name: "End Card", note: "Logo mark and closing call to action." },
-    ],
-  },
-  {
-    id: "v1",
-    label: "Video",
-    color: "#262624",
-    clips: [
-      { start: 0, width: 18, name: "Opening Shot", note: "Quick visual hook to earn the first few seconds." },
-      { start: 19, width: 26, name: "Workshop A-Roll", note: "Audio starts slightly before the picture cut." },
-      { start: 46, width: 23, name: "Tunnel Ramp", note: "Slow-mo eased into real time on the drop." },
-      { start: 70, width: 28, name: "Stage Finale", note: "Wide-to-close multi-cam finish." },
-    ],
-  },
-  {
-    id: "a1",
-    label: "Sound",
-    color: "#D97706",
-    clips: [
-      { start: 0, width: 14, name: "Low Riser", note: "Subtle build leading into the opening cut." },
-      { start: 22, width: 18, name: "Air Whoosh", note: "Light movement cue under the whip-pan." },
-      { start: 45, width: 20, name: "Engine Pass", note: "Panned left to right with the car." },
-      { start: 73, width: 22, name: "Outro Hit", note: "Clean fade into silence." },
-    ],
   },
 ];

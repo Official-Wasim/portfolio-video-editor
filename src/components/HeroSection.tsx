@@ -38,7 +38,7 @@ export function EditorialGlyphTrio({ className = "" }: { className?: string }) {
 
 /**
  * Exact reference Hero lockup:
- *   VIDEO EDITOR / COLORIST                   2026
+ *   VIDEO EDITOR / STORYTELLER                2026
  *   PORTF   [illustrated B&W head avatar]     LIO
  *                       ↖ Aryan Malik (handwritten)
  *                          ✸ ✦ ♣
@@ -68,7 +68,7 @@ export function HeroSection() {
         <div className="relative flex w-full flex-col items-center">
           {/* Top labels aligned directly above PORTF and LIO */}
           <div className="mb-1 flex w-full max-w-[1120px] items-center justify-between px-1 text-[10px] font-extrabold uppercase tracking-[0.06em] text-[#141413] sm:mb-2 sm:text-base md:text-lg lg:text-[21px]">
-            <span>VIDEO EDITOR / COLORIST</span>
+            <span>VIDEO EDITOR / STORYTELLER</span>
             <span>2026</span>
           </div>
 

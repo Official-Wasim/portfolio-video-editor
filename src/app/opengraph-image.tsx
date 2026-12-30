@@ -86,7 +86,7 @@ export default function OpenGraphImage() {
             good pacing.
           </div>
           <div style={{ fontSize: 28, color: "#4A4844", marginTop: 12 }}>
-            Commercials · YouTube Documentaries · Short Reels · Color Grading
+            Commercials · YouTube Documentaries · Short Reels · Sound Design
           </div>
         </div>
 

@@ -25,20 +25,20 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Aryan Malik — Video Editor & Colorist",
+    default: "Aryan Malik — Video Editor & Storyteller",
     template: "%s | Aryan Malik",
   },
   description:
-    "Video editor and colorist based in Mumbai working with brands and creators worldwide. Commercials, YouTube documentaries, short-form Reels, and DaVinci Resolve grading.",
+    "Video editor based in Mumbai working with brands and creators worldwide. Commercials, YouTube documentaries, short-form Reels, motion edits, and sound design.",
   keywords: [
     "video editor",
     "freelance video editor",
-    "colorist",
-    "DaVinci Resolve",
-    "Premiere Pro",
-    "After Effects",
+    "short-form video editor",
     "Reels editor",
     "YouTube editor",
+    "Premiere Pro",
+    "After Effects",
+    "commercial video editor",
     "Mumbai video editor",
   ],
   authors: [{ name: "Aryan Malik" }],
@@ -49,16 +49,16 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "Aryan Malik",
-    title: "Aryan Malik — Video Editor & Colorist",
+    title: "Aryan Malik — Video Editor & Storyteller",
     description:
-      "Commercials, YouTube documentaries, short-form Reels, and DaVinci Resolve color grading for brands and creators.",
+      "Commercials, YouTube documentaries, short-form Reels, motion edits, and sound design for brands and creators.",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aryan Malik — Video Editor & Colorist",
+    title: "Aryan Malik — Video Editor & Storyteller",
     description:
-      "Commercials, YouTube documentaries, short-form Reels, and DaVinci Resolve color grading.",
+      "Commercials, YouTube documentaries, short-form Reels, and motion editing.",
     creator: "@aryan.cuts",
   },
   robots: {

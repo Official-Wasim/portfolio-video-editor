@@ -21,7 +21,7 @@ const PROJECT_TYPES = [
   "Brand / Product Film",
   "YouTube Video",
   "Reels & Shorts Pack",
-  "Color Grading",
+  "Motion Titles & Edit",
   "Music / Event Recap",
 ];
 

@@ -18,11 +18,11 @@ const jsonLd = {
   },
   knowsAbout: [
     "Video Editing",
-    "Color Grading",
     "Commercial Post-Production",
     "YouTube Documentary Editing",
     "Short-Form Reels",
     "Motion Graphics",
+    "Sound Design",
   ],
   sameAs: PROFILE.socials.map((s) => s.href),
 };

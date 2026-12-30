@@ -25,7 +25,7 @@ export function MaskingTape({
 }
 
 /**
- * Crisp retro ink stamp badge ("FINAL CUT", "GRADED", "4K 24FPS").
+ * Crisp retro ink stamp badge ("FINAL CUT", "ASSEMBLY", "4K 24FPS").
  */
 export function InkStamp({
   label,
@@ -91,14 +91,14 @@ const BTS_POLAROIDS = [
   },
   {
     src: "/assets/longform-doc.jpg",
-    caption: "Warm window light grade test",
-    tag: "GRADED",
+    caption: "Warm window light documentary cut",
+    tag: "STORY CUT",
     rotate: 1.8,
   },
   {
     src: "/assets/grade-street.jpg",
-    caption: "Rainy alley neon balance",
-    tag: "LOG → PRINT",
+    caption: "Night street whip-pan sequence",
+    tag: "MATCH CUT",
     rotate: -1.4,
   },
   {

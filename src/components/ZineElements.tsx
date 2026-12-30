@@ -80,7 +80,7 @@ export function SelectionBox({
  */
 function CurvedInwardMarquee({ paused }: { paused: boolean }) {
   const repeated =
-    "VIDEO EDITOR  ✸ ✦ ♣  COLORIST  ✸ ✦ ♣  STORYTELLER  ✸ ✦ ♣  VIDEO EDITOR  ✸ ✦ ♣  COLORIST  ✸ ✦ ♣  STORYTELLER  ✸ ✦ ♣  ";
+    "VIDEO EDITOR  ✸ ✦ ♣  FILMMAKER  ✸ ✦ ♣  STORYTELLER  ✸ ✦ ♣  VIDEO EDITOR  ✸ ✦ ♣  FILMMAKER  ✸ ✦ ♣  STORYTELLER  ✸ ✦ ♣  ";
 
   return (
     <svg
