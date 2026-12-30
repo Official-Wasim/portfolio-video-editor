@@ -76,7 +76,7 @@ function StoryAvatar({
         />
 
         {/* Crisp inner white/paper separator */}
-        <div className="absolute inset-[3.5px] rounded-full bg-[#F2F2EE] p-[3px]">
+        <div className="absolute inset-[3.5px] rounded-full bg-[#F5F1EA] p-[3px]">
           <div
             className="flex h-full w-full items-center justify-center rounded-full text-white shadow-inner transition-transform duration-300 group-hover:scale-[1.03]"
             style={{ backgroundColor: client.accentColor }}

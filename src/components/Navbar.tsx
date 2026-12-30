@@ -59,7 +59,7 @@ export function Navbar({ onHireClick }: { onHireClick: () => void }) {
       <header
         className={`fixed inset-x-0 top-0 z-[60] transition-all duration-300 ${
           scrolled
-            ? "border-b border-[#141413]/10 bg-[#F4F4F0]/90 backdrop-blur-md"
+            ? "border-b border-[#141413]/10 bg-[#F5F1EA]/90 backdrop-blur-md"
             : "bg-transparent"
         }`}
       >

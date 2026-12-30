@@ -16,10 +16,10 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          backgroundColor: "#F2F2EE",
+          backgroundColor: "#F5F1EA",
           backgroundImage:
-            "linear-gradient(to right, rgba(20,20,19,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(20,20,19,0.07) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
+            "radial-gradient(rgba(20,20,19,0.14) 1.5px, transparent 1.5px)",
+          backgroundSize: "28px 28px",
           color: "#141413",
           fontFamily: "sans-serif",
         }}

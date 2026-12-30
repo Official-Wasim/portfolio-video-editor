@@ -73,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${plusJakarta.variable} ${caveat.variable} scroll-smooth`}
     >
-      <body className="min-h-screen overflow-x-clip bg-[#F2F2EE] font-sans text-[#141413] antialiased selection:bg-[#141413] selection:text-[#F2F2EE]">
+      <body className="min-h-screen overflow-x-clip bg-[#F5F1EA] font-sans text-[#141413] antialiased selection:bg-[#141413] selection:text-[#F5F1EA]">
         {children}
       </body>
     </html>

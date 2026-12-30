@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --canvas: #f2f2ee;
-  --canvas-muted: #e8e8e2;
-  --surface: #ffffff;
+  --canvas: #f5f1ea;
+  --canvas-muted: #ebe5da;
+  --surface: #fffdf9;
   --ink: #141413;
   --ink-secondary: #4a4844;
   --muted: #6e6b65;
@@ -26,13 +26,16 @@ html {
   font-size: 16px;
 }
 
-/* Graph-paper grid canvas inspired by the zine reference */
+/* Original warm cinema dot-matrix & registration-cross background (distinct from plain graph paper) */
 .bg-graph-paper {
-  background-color: #f2f2ee;
+  background-color: #f5f1ea;
   background-image:
-    linear-gradient(to right, rgba(20, 20, 19, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 19, 0.055) 1px, transparent 1px);
-  background-size: 36px 36px;
+    radial-gradient(ellipse at 50% 0%, rgba(230, 29, 36, 0.035), transparent 58%),
+    radial-gradient(ellipse at 100% 60%, rgba(20, 20, 19, 0.03), transparent 52%),
+    radial-gradient(rgba(20, 20, 19, 0.13) 1px, transparent 1px),
+    linear-gradient(to right, rgba(20, 20, 19, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 120px 120px, 120px 120px;
 }
 
 /* Pre-baked crumpled matte-black paper texture (zero runtime SVG feTurbulence scroll lag!) */
