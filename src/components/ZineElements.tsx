@@ -26,29 +26,6 @@ export function StarburstIcon({
 }
 
 /**
- * The 3 iconic white editorial glyphs inside the dark ribbon marquee.
- */
-function WhiteGlyphTrio() {
-  return (
-    <span className="inline-flex shrink-0 items-center gap-3 text-[#F7F7F3] sm:gap-4" aria-hidden="true">
-      <svg viewBox="0 0 36 36" fill="currentColor" className="h-9 w-9 sm:h-12 sm:w-12 md:h-14 md:w-14">
-        <path d="M18 0l2.8 11.2L30.7 5.3l-5.9 9.9L36 18l-11.2 2.8 5.9 9.9-9.9-5.9L18 36l-2.8-11.2-9.9 5.9 5.9-9.9L0 18l11.2-2.8-5.9-9.9 9.9 5.9L18 0z" />
-      </svg>
-      <svg viewBox="0 0 36 36" fill="currentColor" className="h-9 w-9 sm:h-12 sm:w-12 md:h-14 md:w-14">
-        <path d="M18 1C19.8 11.2 24.8 16.2 35 18C24.8 19.8 19.8 24.8 18 35C16.2 24.8 11.2 19.8 1 18C11.2 16.2 16.2 11.2 18 1Z" />
-      </svg>
-      <svg viewBox="0 0 36 36" fill="currentColor" className="h-9 w-9 sm:h-12 sm:w-12 md:h-14 md:w-14">
-        <circle cx="18" cy="9.8" r="6.2" />
-        <circle cx="18" cy="26.2" r="6.2" />
-        <circle cx="9.8" cy="18" r="6.2" />
-        <circle cx="26.2" cy="18" r="6.2" />
-        <rect x="13" y="13" width="10" height="10" />
-      </svg>
-    </span>
-  );
-}
-
-/**
  * Real organic hand-ripped paper edge PNG with transparent background
  * so the continuous background pattern shows seamlessly right through every tear.
  */
@@ -98,23 +75,59 @@ export function SelectionBox({
 }
 
 /**
+ * Concave inward-curved panoramic white text ribbon (sits higher at left/right edges,
+ * dips gently down behind the portrait like a subtle 3D cylinder wrap).
+ */
+function CurvedInwardMarquee({ paused }: { paused: boolean }) {
+  const repeated =
+    "VIDEO EDITOR  ✸ ✦ ♣  COLORIST  ✸ ✦ ♣  STORYTELLER  ✸ ✦ ♣  VIDEO EDITOR  ✸ ✦ ♣  COLORIST  ✸ ✦ ♣  STORYTELLER  ✸ ✦ ♣  ";
+
+  return (
+    <svg
+      viewBox="0 0 1440 240"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      className="h-full w-full select-none"
+    >
+      <defs>
+        {/* Gentle concave arc: high on left & right, dipping inward behind the portrait */}
+        <path id="concave-banner-arc" d="M -180 46 Q 720 198 1620 46" />
+      </defs>
+
+      <text
+        fill="#F7F7F3"
+        fontSize="94"
+        fontWeight="900"
+        fontStyle="italic"
+        letterSpacing="-2"
+        className="font-display uppercase"
+      >
+        <textPath href="#concave-banner-arc" startOffset="0%">
+          {repeated}
+          {!paused && (
+            <animate
+              attributeName="startOffset"
+              from="0%"
+              to="-50%"
+              dur="22s"
+              repeatCount="indefinite"
+            />
+          )}
+        </textPath>
+      </text>
+    </svg>
+  );
+}
+
+/**
  * EXACT reference stacking order:
- *   z-10 : Top torn-paper edge (standing portrait above flows straight onto it)
- *   z-20 : Dark crumpled band + continuous italic white marquee with ✸ ✦ ♣ glyphs
- *   z-25 : Red-halo portrait cutout rising UP ABOVE the top torn paper edge
- *   z-30 : Bottom torn-paper edge (#F5F1EA) overlapping cleanly IN FRONT of the bottom shoulders!
+ *   z-0  : Top torn-paper edge
+ *   z-20 : Dark crumpled band + inward-curved panoramic white text & ✸ ✦ ♣ glyphs
+ *   z-20 : Red-halo portrait cutout rising UP ABOVE the top torn paper edge
+ *   z-30 : Bottom torn-paper edge (live masked .bg-graph-paper) tucked in front of bottom shoulders
  */
 export function CreatorCutoutBand() {
   const prefersReduced = useReducedMotion();
-
-  const words = [
-    "VIDEO EDITOR",
-    "COLORIST",
-    "STORYTELLER",
-    "VIDEO EDITOR",
-    "COLORIST",
-    "STORYTELLER",
-  ];
 
   return (
     <section
@@ -126,29 +139,12 @@ export function CreatorCutoutBand() {
 
       {/* Dark crumpled full-bleed center band — shorter height so head overflows cleanly into the upper section! */}
       <div className="bg-crumpled-dark relative z-20 flex h-[210px] w-full items-end justify-center overflow-visible sm:h-[250px] md:h-[275px]">
-        {/* Continuous italic white marquee ribbon — rotate the outer viewport-wide wrapper so a 6000px track never drifts vertically! */}
+        {/* Inward-curved panoramic marquee ribbon dipping down behind the portrait */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center overflow-hidden"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
         >
-          <div className="w-full -rotate-[1.5deg]">
-            <div
-              className="marquee-track items-center gap-8 sm:gap-12"
-              data-paused={prefersReduced ? "true" : "false"}
-            >
-              {words.map((word, i) => (
-                <span
-                  key={`${word}-${i}`}
-                  className="flex shrink-0 items-center gap-8 sm:gap-12"
-                >
-                  <span className="whitespace-nowrap font-display text-[clamp(3.8rem,8.5vw,7.4rem)] font-black italic uppercase leading-none tracking-[-0.04em] text-[#F7F7F3]">
-                    {word}
-                  </span>
-                  <WhiteGlyphTrio />
-                </span>
-              ))}
-            </div>
-          </div>
+          <CurvedInwardMarquee paused={Boolean(prefersReduced)} />
         </div>
 
         {/* Red-halo portrait cutout rising dramatically ABOVE the top tear & tucked BEHIND the bottom tear! */}
