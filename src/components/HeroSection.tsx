@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Clapperboard, Film, Scissors, Volume2 } from "lucide-react";
@@ -13,12 +13,35 @@ import { EDITORIAL_EASE } from "./MotionPrimitives";
  */
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
+  const fullName = PROFILE.fullName;
+  const [typedCount, setTypedCount] = useState(prefersReduced ? fullName.length : 0);
   const { scrollY } = useScroll();
   const lockupY = useTransform(
     scrollY,
     [0, 500],
     prefersReduced ? [0, 0] : [0, 28]
   );
+
+  // Smooth typewriter effect for the cursive signature name
+  useEffect(() => {
+    if (prefersReduced) return;
+    let i = 0;
+    let intervalId: number | undefined;
+    const startDelay = window.setTimeout(() => {
+      intervalId = window.setInterval(() => {
+        i += 1;
+        setTypedCount(i);
+        if (i >= fullName.length) {
+          window.clearInterval(intervalId);
+        }
+      }, 95);
+    }, 550);
+
+    return () => {
+      window.clearTimeout(startDelay);
+      if (intervalId) window.clearInterval(intervalId);
+    };
+  }, [prefersReduced, fullName.length]);
 
   return (
     <section
@@ -143,9 +166,18 @@ export function HeroSection() {
             <div className="mt-3 -rotate-2 sm:mt-4">
               <span
                 style={{ fontFamily: "var(--font-script)" }}
-                className="block text-2xl font-bold leading-none text-[#141413] sm:text-4xl"
+                className="inline-flex min-h-[1em] items-center text-2xl font-bold leading-none text-[#141413] sm:text-4xl"
+                aria-label={fullName}
               >
-                {PROFILE.fullName}
+                <span>{fullName.slice(0, typedCount)}</span>
+                {!prefersReduced && (
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ opacity: [1, 1, 0, 0] }}
+                    transition={{ duration: 0.9, repeat: Infinity, times: [0, 0.45, 0.5, 1] }}
+                    className="ml-0.5 inline-block h-[0.82em] w-[2px] bg-[#E61D24]"
+                  />
+                )}
               </span>
               <span className="mt-1 block text-[11px] font-medium tracking-[0.02em] text-[#5C5954]">
                 video editor · cuts &amp; stories
