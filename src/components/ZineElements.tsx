@@ -126,26 +126,28 @@ export function CreatorCutoutBand() {
 
       {/* Dark crumpled full-bleed center band — shorter height so head overflows cleanly into the upper section! */}
       <div className="bg-crumpled-dark relative z-20 flex h-[210px] w-full items-end justify-center overflow-visible sm:h-[250px] md:h-[275px]">
-        {/* Continuous italic white marquee ribbon with 3-glyph separators */}
+        {/* Continuous italic white marquee ribbon — rotate the outer viewport-wide wrapper so a 6000px track never drifts vertically! */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex -translate-y-5 items-center overflow-hidden sm:-translate-y-7"
+          className="pointer-events-none absolute inset-0 flex items-center overflow-hidden"
         >
-          <div
-            className="marquee-track -rotate-[1.5deg] items-center gap-8 sm:gap-12"
-            data-paused={prefersReduced ? "true" : "false"}
-          >
-            {words.map((word, i) => (
-              <span
-                key={`${word}-${i}`}
-                className="flex shrink-0 items-center gap-8 sm:gap-12"
-              >
-                <span className="whitespace-nowrap font-display text-[clamp(3.8rem,9vw,7.8rem)] font-black italic uppercase leading-none tracking-[-0.04em] text-[#F7F7F3]">
-                  {word}
+          <div className="w-full -rotate-[1.5deg]">
+            <div
+              className="marquee-track items-center gap-8 sm:gap-12"
+              data-paused={prefersReduced ? "true" : "false"}
+            >
+              {words.map((word, i) => (
+                <span
+                  key={`${word}-${i}`}
+                  className="flex shrink-0 items-center gap-8 sm:gap-12"
+                >
+                  <span className="whitespace-nowrap font-display text-[clamp(3.8rem,8.5vw,7.4rem)] font-black italic uppercase leading-none tracking-[-0.04em] text-[#F7F7F3]">
+                    {word}
+                  </span>
+                  <WhiteGlyphTrio />
                 </span>
-                <WhiteGlyphTrio />
-              </span>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
