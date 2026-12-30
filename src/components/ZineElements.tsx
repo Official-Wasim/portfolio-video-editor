@@ -62,7 +62,7 @@ export function TornPaperEdge({
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none relative z-20 h-14 w-full overflow-hidden sm:h-[76px] md:h-[90px] ${className}`}
+      className={`pointer-events-none relative h-14 w-full overflow-hidden sm:h-[76px] md:h-[90px] ${className}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -119,13 +119,13 @@ export function CreatorCutoutBand() {
   return (
     <section
       aria-label="Featured editor banner"
-      className="relative z-10 -mt-10 w-full overflow-x-clip bg-transparent sm:-mt-14"
+      className="relative z-10 w-full overflow-x-clip bg-transparent"
     >
-      {/* Top organic torn paper edge (portrait breaks out in front of it!) */}
-      <TornPaperEdge src="/assets/torn-top-1.png" className="z-10 -mb-[2px]" />
+      {/* Top organic torn paper edge (z-0 so portrait in dark container cleanly rises ABOVE it!) */}
+      <TornPaperEdge src="/assets/torn-top-1.png" className="z-0 -mb-[2px]" />
 
       {/* Dark crumpled full-bleed center band */}
-      <div className="bg-crumpled-dark relative z-10 flex h-[300px] w-full items-end justify-center overflow-visible sm:h-[360px] md:h-[400px]">
+      <div className="bg-crumpled-dark relative z-20 flex h-[300px] w-full items-end justify-center overflow-visible sm:h-[360px] md:h-[400px]">
         {/* Continuous italic white marquee ribbon with 3-glyph separators */}
         <div
           aria-hidden="true"
@@ -155,7 +155,7 @@ export function CreatorCutoutBand() {
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55 }}
-          className="relative z-20 -mt-40 w-[300px] sm:-mt-48 sm:w-[410px] md:-mt-56 md:w-[470px]"
+          className="relative z-20 -mt-36 w-[300px] sm:-mt-44 sm:w-[410px] md:-mt-52 md:w-[470px]"
         >
           <Image
             src="/assets/portrait-red-cutout.png"
@@ -163,7 +163,7 @@ export function CreatorCutoutBand() {
             width={608}
             height={593}
             priority
-            className="h-auto w-full select-none drop-shadow-[0_20px_32px_rgba(0,0,0,0.45)]"
+            className="h-auto w-full select-none"
           />
         </motion.div>
       </div>
