@@ -155,11 +155,11 @@ h4 {
     will-change: transform;
   }
   .reel-motion-a {
-    animation: reel-pan-a 8s ease-in-out infinite;
+    animation: reel-pan-a 5s ease-in-out infinite;
     will-change: transform;
   }
   .reel-motion-b {
-    animation: reel-pan-b 9.5s ease-in-out infinite;
+    animation: reel-pan-b 5.8s ease-in-out infinite;
     will-change: transform;
   }
   .reel-paused {

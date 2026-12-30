@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import {
   AUTOPLAY_WALL_3,
@@ -40,14 +40,18 @@ function AutoplayTile({
           <video
             src={item.videoUrl}
             poster={item.image}
-            autoPlay={!paused}
+            autoPlay
             muted
             loop
             playsInline
+            preload="auto"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className={`relative h-full w-full ${motionClass} ${paused ? "reel-paused" : ""}`}>
+          <div
+            className={`relative h-full w-full ${motionClass} ${paused ? "reel-paused" : ""}`}
+            style={{ animationDelay: `${-(index % 5) * 0.9}s` }}
+          >
             <Image
               src={frames[0]}
               alt={item.title}
@@ -92,27 +96,24 @@ export function AutoplayVideoWall({
 }: {
   onSelectMedia: (item: MediaItem, list?: MediaItem[]) => void;
 }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { margin: "200px 0px" });
   const prefersReduced = useReducedMotion();
   const [paused, setPaused] = useState(false);
   const [tick, setTick] = useState(0);
 
-  const effectivePaused = paused || Boolean(prefersReduced) || !isInView;
+  const effectivePaused = paused || Boolean(prefersReduced);
   const allReels = [...AUTOPLAY_WALL_5, ...AUTOPLAY_WALL_3];
 
-  // Single lightweight interval switching caption/cut frame every 3.4s ONLY while visible
+  // Autoplay frame switcher cycling smoothly every 2.2s (GPU CSS handles zoom/pan!)
   useEffect(() => {
     if (effectivePaused) return;
     const id = window.setInterval(() => {
       setTick((t) => (t + 1) % 2);
-    }, 3400);
+    }, 2200);
     return () => window.clearInterval(id);
   }, [effectivePaused]);
 
   return (
     <section
-      ref={sectionRef}
       id="autoplay-wall"
       className="w-full scroll-mt-16 bg-transparent text-[#F4F4F0]"
     >
